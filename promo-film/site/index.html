@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albert Chew brand film</title>
+<meta name="claude:search" content="An 80-second bilingual brand film for a financial planning and SME advisory practice, shown in a dark cinema-style player. Viewers watch the film, switch between the 16:9 master and the 9:16 phone cut, and jump to chapters such as debt restructuring, protection gap, SME diagnostics and bank financing. Navy ground, ivory and gold type, like a film festival screening page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Noto+Serif+SC:wght@500;700&family=Inter+Tight:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0D182C;--ink:#F1ECE1;--soft:rgba(241,236,225,.62);--gold:#D6B67E;--line:rgba(241,236,225,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight","Noto Serif SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(16px,4vw) 56px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+h1{margin:0;font:600 clamp(30px,4.4vw,48px)/1.05 "Newsreader","Noto Serif SC",serif;letter-spacing:.01em}
+h1 span{display:block;font:500 clamp(16px,1.8vw,20px)/1.4 "Noto Serif SC",serif;color:var(--soft);margin-top:8px;letter-spacing:.06em}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--soft);font:500 15px "Inter Tight","Noto Serif SC",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0D182C}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stage{display:flex;justify-content:center;background:#060d19;border-radius:14px;overflow:hidden}
+video{display:block;width:100%;height:auto;max-height:78vh;background:#060d19}
+.tall video{width:auto;max-width:100%}
+ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 24px}
+ol button{width:100%;min-height:44px;display:flex;gap:14px;align-items:baseline;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:start;font:400 16px "Noto Serif SC","Inter Tight",serif;cursor:pointer}
+ol button b{font:500 14px "Inter Tight",monospace;color:var(--gold);font-variant-numeric:tabular-nums;min-width:3.2em}
+ol button:hover{color:var(--gold)}
+ol button[aria-current=true]{color:var(--gold)}
+footer{margin-top:28px;color:var(--soft);font-size:14px;max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Albert Chew<span>品牌宣传片 · 先看数字，再做决定</span></h1>
+    <div class="seg" role="group" aria-label="画幅 Format">
+      <button id="f169" aria-pressed="true">16:9 横版</button>
+      <button id="f916" aria-pressed="false">9:16 竖版</button>
+    </div>
+  </header>
+  <div class="stage" id="stage">
+    <video id="v" controls playsinline preload="metadata" poster="poster-16x9.jpg" src="film-16x9.mp4"></video>
+  </div>
+  <ol id="ch"></ol>
+  <footer>80 秒，中英双语，原创配乐。片中图表数字均为示例。<br>80 seconds, bilingual, original score. Figures shown in the film are illustrative.</footer>
+</main>
+<script>
+{
+  const chapters = [
+    [0, '数字与结构'], [16, '人人都在卖'], [25.6, '我先给你方案'], [32, '债务重组'],
+    [41.6, '保障缺口'], [48, '企业诊断'], [57.6, '银行融资'], [64, '资历'], [70.4, '先看数字']
+  ];
+  const v = document.getElementById('v'), ol = document.getElementById('ch'), stage = document.getElementById('stage');
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  ol.innerHTML = chapters.map(([t, n], i) => `<li><button data-i="${i}"><b>${mmss(t)}</b>${n}</button></li>`).join('');
+  const btns = [...ol.querySelectorAll('button')];
+  ol.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = chapters[+b.dataset.i][0] + 0.05;
+    v.play().catch(() => {});
+  });
+  v.addEventListener('timeupdate', () => {
+    let k = 0; chapters.forEach(([t], i) => { if (v.currentTime >= t) k = i; });
+    btns.forEach((b, i) => b.setAttribute('aria-current', i === k));
+  });
+  const fmt = (tall) => {
+    const t = v.currentTime, playing = !v.paused;
+    v.src = tall ? 'film-9x16.mp4' : 'film-16x9.mp4';
+    v.poster = tall ? 'poster-9x16.jpg' : 'poster-16x9.jpg';
+    stage.classList.toggle('tall', tall);
+    document.getElementById('f169').setAttribute('aria-pressed', !tall);
+    document.getElementById('f916').setAttribute('aria-pressed', tall);
+    v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play().catch(() => {}); }, { once: true });
+  };
+  document.getElementById('f169').addEventListener('click', () => fmt(false));
+  document.getElementById('f916').addEventListener('click', () => fmt(true));
+}
+</script>
+</body>
+</html>
