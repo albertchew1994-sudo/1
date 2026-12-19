@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albert Chew finance automation</title>
+<meta name="claude:search" content="A bilingual Chinese and English landing page for a Malaysian SME finance automation consultancy. Visitors read the business pains it solves, see a sample one-page monthly owner report, compare a fixed-price pilot with a monthly retainer, and book a call on WhatsApp. Sky-blue hero with a mock report card, white sections and a dark band listing what the service will not do. A consultant's service website or marketing landing page.">
+<meta name="description" content="槟城中小企业月度财务分析与自动化：老板一页纸报表、现金流预测、对账与发票自动化、银行贷款材料。懂会计合规，SQL / Python / AI 交付，人工复核。Monthly finance analysis and automation for Malaysian SMEs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Albert Chew｜中小企业月度财务分析 + 自动化">
+<meta property="og:description" content="每个月一页纸，看懂你的现金、毛利和该追的钱。懂会计合规的自动化交付，人工复核。试点 RM 1,500 起。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Albert Chew Consultancy Service Enterprise","description":"Monthly finance analysis and automation for Malaysian SMEs, accounting firms and NGOs.","areaServed":"MY","address":{"@type":"PostalAddress","addressRegion":"Penang","addressCountry":"MY"},"telephone":"+60142771613","email":"kahthong@hotmail.co.uk","sameAs":["https://www.linkedin.com/in/albertkahthongchew/"],"priceRange":"RM 1,500 - RM 10,000"}
+</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--muted:light-dark(#46576e,#a9b8cc);
+--sky:light-dark(#4fb3e8,#123a5c);--onsky:light-dark(#10223a,#eaf5fd);--skymuted:light-dark(#163552,#b9d6ec);
+--card:light-dark(#ffffff,#12233a);--line:light-dark(#d6e0ea,#25384f);--tint:light-dark(#eef7fd,#0f2135);
+--deep:light-dark(#10223a,#050d18);--ondeep:#e8eef6;--accent:#ff7a1a;--onaccent:#10223a;--neg:light-dark(#b8430a,#ff8a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] .zh,html:not([lang=en]) .en{display:none!important}
+h1,h2,h3{font-family:Outfit,"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.01em}
+h1,h2{text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer}
+.btn.go{background:var(--accent);color:var(--onaccent)}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.ghost{border-color:currentColor;background:transparent}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wa{width:20px;height:20px;flex:none}
+
+/* top bar */
+.top{background:var(--sky);color:var(--onsky);padding:14px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:Outfit,"Noto Sans SC",sans-serif;font-weight:700;font-size:20px;text-decoration:none;line-height:1.15}
+.brand small{display:block;font:500 13px/1.3 Inter,"Noto Sans SC",sans-serif;color:var(--skymuted)}
+.tools{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:2px solid var(--onsky);border-radius:10px;overflow:hidden}
+.lang button{min-height:40px;min-width:52px;padding:6px 12px;border:0;background:transparent;color:var(--onsky);font:600 15px Inter,"Noto Sans SC",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--onsky);color:var(--sky)}
+.top .btn{min-height:44px;padding:8px 16px}
+
+/* hero */
+.hero{background:var(--sky);color:var(--onsky);padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{color:var(--skymuted);margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .ghost{color:var(--onsky)}
+.terms{margin-top:14px;font-size:15px;color:var(--skymuted)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--onsky) 25%,transparent);font-size:15px}
+.proof li{display:flex;gap:8px;align-items:baseline}
+.proof b{font-weight:600}
+
+/* report mock */
+.scene{position:relative}
+.sheet{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(16px,2.2vw,26px);box-shadow:0 30px 60px -28px rgba(8,25,45,.55),0 2px 0 rgba(8,25,45,.06)}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.sheet header b{font-family:Outfit,"Noto Sans SC",sans-serif;font-size:18px}
+.sheet header span{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--tint);border-radius:10px;padding:10px 12px}
+.kpi>span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.kpi strong{display:block;font:600 clamp(22px,2.4vw,28px)/1.15 Outfit,"Noto Sans SC",sans-serif;margin-top:4px}
+.kpi em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.kpi em.bad{color:var(--neg);font-weight:600}
+.chart h4{margin:0 0 8px;font:600 14px Inter,"Noto Sans SC",sans-serif}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.track{position:relative;height:14px}
+.track::before{content:"";position:absolute;left:12.5%;top:-3px;bottom:-3px;width:1px;background:var(--muted);opacity:.5}
+.bar{position:absolute;top:0;height:14px;background:var(--ink);border-radius:0 4px 4px 0}
+.bar.neg{background:var(--neg);border-radius:4px 0 0 4px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row.alert{color:var(--neg);font-weight:600}
+.todo{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.todo h4{margin:0 0 6px;font:600 14px Inter,"Noto Sans SC",sans-serif}
+.todo li{padding-left:20px;position:relative;margin:4px 0;line-height:1.45}
+.todo li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border:2px solid var(--accent);border-radius:3px}
+.bubble{position:relative;margin:-16px -6px 0 auto;width:min(270px,64%);background:light-dark(#e7f9e9,#163b2a);color:var(--ink);border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 14px 30px -16px rgba(8,25,45,.6)}
+.bubble b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sample{font-size:13px;color:var(--skymuted);margin-top:10px}
+
+/* pains */
+.pains{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.pain{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.pain h3{font-size:19px;margin:0}
+.pain .feel{color:var(--muted)}
+.pain .get{font-weight:500}
+.pain .get::before{content:"→ ";color:var(--accent);font-weight:700}
+
+/* offer */
+.offer{background:var(--tint)}
+.steps{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:30px;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.step.main{background:var(--sky);color:var(--onsky);border-color:transparent}
+.step .tag{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.step.main .tag{color:var(--skymuted)}
+.price{font:600 clamp(26px,2.8vw,34px)/1.1 Outfit,"Noto Sans SC",sans-serif;margin:6px 0 4px}
+.price small{font-size:16px;font-weight:500}
+.step .note{font-size:14px;color:var(--muted)}
+.step.main .note{color:var(--skymuted)}
+.step ul{margin:14px 0 18px;display:grid;gap:8px}
+.step li{padding-left:22px;position:relative;line-height:1.5}
+.step li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.step .pick{font-weight:600;margin-top:12px}
+.step .foot{margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px}
+.basis{margin-top:20px;font-size:15px;color:var(--muted);max-width:80ch}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.org{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;background:var(--card)}
+.org .buy{color:var(--muted);margin-bottom:14px}
+.org dl{margin:0 0 16px;display:grid;gap:12px}
+.org dt{font-weight:600}
+.org dd{margin:2px 0 0;color:var(--muted)}
+.org dt span{color:var(--ink);font-weight:600;white-space:nowrap}
+.org .fine{font-size:14px;color:var(--muted);border-left:3px solid var(--sky);padding-left:12px;margin-bottom:18px}
+.org .btn{margin-top:auto;align-self:flex-start}
+
+/* process */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:30px;counter-reset:none}
+.flow li{position:relative;padding:18px 14px 0 0;border-top:4px solid var(--sky)}
+.flow li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--sky)}
+.flow li.ai{border-top-color:var(--accent)}
+.flow li.ai::before{border-color:var(--accent)}
+.flow b{display:block;font-family:Outfit,"Noto Sans SC",sans-serif;font-size:18px;margin-bottom:4px}
+.flow span{font-size:14px;color:var(--muted);display:block}
+
+/* boundaries */
+.no{background:var(--deep);color:var(--ondeep)}
+.no .lead{color:#b5c3d6}
+.nolist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:28px}
+.nolist li{padding:16px 0 0 34px;position:relative;border-top:1px solid #2a3d57}
+.nolist li::before,.nolist li::after{content:"";position:absolute;left:4px;top:27px;width:16px;height:2px;background:var(--accent);transform:rotate(45deg)}
+.nolist li::after{transform:rotate(-45deg)}
+.nolist b{display:block;font-size:17px;margin-bottom:2px}
+.nolist span{color:#b5c3d6;font-size:15px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.creds{display:grid;gap:0;border-top:1px solid var(--line)}
+.creds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.creds b{font-weight:600}
+.creds span{color:var(--muted);font-size:15px;text-align:right}
+.creds li.wip span{color:var(--neg)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;margin-top:26px}
+.faq h3{font-size:18px;margin-bottom:6px;font-family:Inter,"Noto Sans SC",sans-serif}
+.faq p{color:var(--muted);margin:0}
+
+/* final */
+.final{background:var(--accent);color:var(--onaccent)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.final .lead{color:#3a2410}
+.final .btn.go{background:var(--onaccent);color:#fff}
+.contact{display:grid;gap:10px;font-size:17px}
+.contact li{display:flex;gap:10px;flex-wrap:wrap}
+.contact span{min-width:6em;color:#5a3412}
+.contact a{font-weight:600;overflow-wrap:anywhere}
+
+footer{background:var(--deep);color:#b5c3d6;font-size:14px}
+footer p{max-width:90ch}
+footer b{color:var(--ondeep)}
+
+.mobar{display:none}
+@media (max-width:980px){
+ .hero .wrap,.about .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+ .nolist{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ .pain{grid-template-columns:minmax(0,1fr)}
+ .aud,.faq,.nolist{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .btn{display:none}
+ .bubble{position:relative;right:auto;width:auto;margin:-14px 10px 0 30%}
+ .scene{padding-bottom:0}
+ .mobar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--deep);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+ .mobar .btn{flex:1}
+ body{padding-bottom:72px}
+ .creds li{grid-template-columns:minmax(0,1fr)}
+ .creds span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></symbol></svg>
+
+<div class="top">
+ <div class="wrap">
+  <a class="brand" href="#top">Albert Chew<small><span class="zh">中小企业财务分析与自动化</span><span class="en">SME finance analysis and automation</span></small></a>
+  <div class="tools">
+   <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+    <button type="button" id="lang-en" aria-pressed="false">EN</button>
+   </div>
+   <a class="btn go" data-wa="sme" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">WhatsApp</span><span class="en">WhatsApp</span></a>
+  </div>
+ </div>
+</div>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1 class="zh">每个月一页纸，看懂你的现金、毛利和该追的钱。</h1>
+   <h1 class="en">One page a month that shows your cash, your margins and who still owes you.</h1>
+   <p class="lead zh">我帮马来西亚中小企业把月度财务分析、对账和报表这些重复工作自动化。懂会计合规，用 SQL、Python 和 AI 交付，每一份输出都由我亲自复核后才交给你。</p>
+   <p class="lead en">I help Malaysian SMEs automate monthly finance analysis and the repetitive work of reconciliations and reports. I understand accounting compliance, I build with SQL, Python and AI, and I check every output myself before it reaches you.</p>
+   <div class="ctas">
+    <a class="btn go" data-wa="sme" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">WhatsApp 预约 20 分钟诊断</span><span class="en">Book a 20-minute call on WhatsApp</span></a>
+    <a class="btn ghost" href="#offer"><span class="zh">看试点方案和价格</span><span class="en">See the pilot and prices</span></a>
+   </div>
+   <p class="terms zh">试点 RM 1,500 起 · 诊断后给书面固定报价 · 50% 定金启动</p>
+   <p class="terms en">Pilot from RM 1,500 · Written fixed quote after the call · 50% deposit to start</p>
+   <ul class="proof">
+    <li><b>CFP®</b><span class="zh">认证财务规划师</span><span class="en">certified</span></li>
+    <li><b class="zh">8 年+</b><b class="en">8+ years</b><span class="zh">银行信贷评估</span><span class="en">in bank credit assessment</span></li>
+    <li><b>USM</b><span class="zh">商业分析硕士在读</span><span class="en">MSc Business Analytics, ongoing</span></li>
+    <li><b>ACCA</b><span class="zh">战略专业阶段在考</span><span class="en">Strategic Professional, in progress</span></li>
+   </ul>
+  </div>
+
+  <div class="scene" aria-label="Sample monthly owner report">
+   <article class="sheet">
+    <header>
+     <b class="zh">11 月老板报表</b><b class="en">November owner report</b>
+     <span class="zh">示例批发商 · 营业额 RM 412k</span><span class="en">Sample wholesaler · Revenue RM 412k</span>
+    </header>
+    <div class="kpis">
+     <div class="kpi"><span class="zh">现金可覆盖固定开支</span><span class="en">Cash covers fixed costs for</span><strong><span class="zh">4.2 个月</span><span class="en">4.2 months</span></strong><em class="bad"><span class="zh">上月 4.8 个月</span><span class="en">Last month 4.8</span></em></div>
+     <div class="kpi"><span class="zh">毛利率</span><span class="en">Gross margin</span><strong>23.9%</strong><em><span class="zh">比上月 +1.1 个百分点</span><span class="en">+1.1 pts on last month</span></em></div>
+     <div class="kpi"><span class="zh">逾期 60 天以上应收</span><span class="en">Receivables over 60 days</span><strong>RM 86k</strong><em class="bad"><span class="zh">3 位客户</span><span class="en">3 customers</span></em></div>
+     <div class="kpi"><span class="zh">本月净利</span><span class="en">Net profit this month</span><strong>RM 41k</strong><em><span class="zh">赚钱，但钱卡在应收</span><span class="en">Profitable, cash stuck in receivables</span></em></div>
+    </div>
+    <div class="chart">
+     <h4 class="zh">各产品线毛利率</h4><h4 class="en">Gross margin by product line</h4>
+     <div class="row" title="五金 Hardware 33%"><span><span class="zh">五金</span><span class="en">Hardware</span></span><div class="track"><div class="bar" style="left:12.5%;width:82.5%"></div></div><span class="v">33%</span></div>
+     <div class="row" title="电工 Electrical 25%"><span><span class="zh">电工</span><span class="en">Electrical</span></span><div class="track"><div class="bar" style="left:12.5%;width:62.5%"></div></div><span class="v">25%</span></div>
+     <div class="row" title="油漆 Paint 19%"><span><span class="zh">油漆</span><span class="en">Paint</span></span><div class="track"><div class="bar" style="left:12.5%;width:47.5%"></div></div><span class="v">19%</span></div>
+     <div class="row" title="工具 Tools 15%"><span><span class="zh">工具</span><span class="en">Tools</span></span><div class="track"><div class="bar" style="left:12.5%;width:37.5%"></div></div><span class="v">15%</span></div>
+     <div class="row alert" title="杂货 Sundries −3%"><span><span class="zh">杂货</span><span class="en">Sundries</span></span><div class="track"><div class="bar neg" style="left:5%;width:7.5%"></div></div><span class="v">−3%</span></div>
+    </div>
+    <div class="todo">
+     <h4 class="zh">本月要做的 3 件事</h4><h4 class="en">Three decisions this month</h4>
+     <ul class="zh"><li>追回 3 位客户逾期的 RM 86k，追款名单已附上</li><li>杂货线亏钱：提价 8% 或下架</li><li>油漆线低于平均毛利，和供应商重谈价格</li></ul>
+     <ul class="en"><li>Collect RM 86k overdue from 3 customers, list attached</li><li>Sundries lose money: raise prices 8% or drop the line</li><li>Paint is below average margin: renegotiate with the supplier</li></ul>
+    </div>
+   </article>
+   <div class="bubble"><b>WhatsApp · 09:02</b><span class="zh">11 月报表已送达。现金比上月少，主要卡在 3 位客户的逾期款，明天 10 点一起过一遍。</span><span class="en">November report is ready. Cash is down mainly because of 3 overdue customers. Shall we go through it tomorrow at 10?</span></div>
+   <p class="sample zh">示例数据，仅作展示。</p><p class="sample en">Sample data for illustration only.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pains">
+ <div class="wrap">
+  <h2 class="zh">老板真正想买的，是这五样东西</h2>
+  <h2 class="en">What business owners actually want to buy</h2>
+  <p class="lead zh">不是证书，也不是“会用 AI”。是晚上睡得着，做决定有底气。</p>
+  <p class="lead en">Not certificates, and not "someone who uses AI". Sleeping well at night and making decisions with confidence.</p>
+  <div class="pains">
+   <div class="pain"><h3><span class="zh">安全感</span><span class="en">Safety</span></h3><p class="feel zh">账有点乱，怕报税出问题，贷款或补贴材料被打回来。</p><p class="feel en">The books are a bit messy, you worry about tax, and loan or grant papers keep coming back.</p><p class="get zh">账目理顺，审计和报税资料按时整理好交给持牌伙伴，银行要的报表一次给齐。</p><p class="get en">Clean books, audit and tax files ready on time for licensed partners, and the reports a bank asks for in one go.</p></div>
+   <div class="pain"><h3><span class="zh">控制感</span><span class="en">Control</span></h3><p class="feel zh">现金流、库存、哪个客户真正赚钱，心里没数。</p><p class="feel en">You do not really know your cash flow, your stock, or which customers make you money.</p><p class="get zh">一页纸老板报表：现金、毛利、应收、库存，每个月固定日期送到。</p><p class="get en">A one-page owner report on cash, margin, receivables and stock, delivered on the same date every month.</p></div>
+   <div class="pain"><h3><span class="zh">省时间</span><span class="en">Time</span></h3><p class="feel zh">对账、整理发票、追款、写邮件和会议纪要，每个月耗掉好几天。</p><p class="feel en">Reconciliations, invoices, chasing payments, emails and meeting notes eat days every month.</p><p class="get zh">重复步骤交给自动化，人只做判断和复核。</p><p class="get en">Automation does the repetitive steps. People only make the calls and check the results.</p></div>
+   <div class="pain"><h3><span class="zh">面子与信任</span><span class="en">Credibility</span></h3><p class="feel zh">给银行、投资人、合伙人看的报表拿不出手。</p><p class="feel en">Your reports for the bank, investors or partners do not look the part.</p><p class="get zh">格式专业、数字前后对得上的管理报表和财务预测。</p><p class="get en">Professional management reports and forecasts where every number ties up.</p></div>
+   <div class="pain"><h3><span class="zh">决策确定感</span><span class="en">Certainty</span></h3><p class="feel zh">定价、砍产品、招人、开分店，全凭感觉。</p><p class="feel en">Pricing, cutting products, hiring and expanding all run on gut feel.</p><p class="get zh">做之前算清楚，做之后能复盘。每个决定都有数字撑着。</p><p class="get en">Run the numbers before, review them after. Every decision has data behind it.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band offer" id="offer">
+ <div class="wrap">
+  <h2 class="zh">先小试，再按月合作</h2>
+  <h2 class="en">Start small, then work month to month</h2>
+  <p class="lead zh">不用一开始就签长约。先用一个 30 天试点证明值不值，再决定要不要继续。</p>
+  <p class="lead en">No long contract up front. A 30-day pilot proves the value first, then you decide whether to continue.</p>
+  <div class="steps">
+   <div class="step">
+    <div class="tag zh">先聊</div><div class="tag en">First</div>
+    <h3 class="zh">20 分钟诊断</h3><h3 class="en">20-minute diagnostic</h3>
+    <div class="price"><span class="zh">免费</span><span class="en">Free</span></div>
+    <ul class="zh"><li>看你现在的账、会计软件和最头痛的一件事</li><li>告诉你哪一步最值得先做</li><li>不合适我会直说</li></ul>
+    <ul class="en"><li>We look at your books, your software and your biggest headache</li><li>You learn which step is worth doing first</li><li>If I am not the right fit, I will say so</li></ul>
+    <a class="btn ghost" data-wa="sme" href="https://wa.me/60142771613"><span class="zh">预约诊断</span><span class="en">Book the call</span></a>
+   </div>
+   <div class="step main">
+    <div class="tag zh">再试点</div><div class="tag en">Then</div>
+    <h3 class="zh">30 天财务清晰度试点</h3><h3 class="en">30-day finance clarity pilot</h3>
+    <div class="price">RM 1,500 – 5,000 <small class="zh">一次性</small><small class="en">one-off</small></div>
+    <p class="note zh">诊断后按范围给书面固定报价</p><p class="note en">Fixed written quote based on scope</p>
+    <p class="pick zh">三选一作为重点：</p><p class="pick en">Pick one focus:</p>
+    <ul class="zh"><li>老板一页纸报表 + 13 周现金流预测</li><li>银行贷款或补贴申请材料包：管理报表、预测、还款能力测算</li><li>一项自动化：银行对账、发票整理或应收追款提醒</li></ul>
+    <ul class="en"><li>One-page owner report plus a 13-week cash flow forecast</li><li>Bank loan or grant application pack: management reports, forecast and repayment capacity</li><li>One automation: bank reconciliation, invoice processing or overdue payment reminders</li></ul>
+    <div class="foot zh">包括整理最近 3 个月数据、交付物与使用说明、1 次复盘会议。50% 定金启动，交付后付余款。</div>
+    <div class="foot en">Includes cleaning your last 3 months of data, the deliverable with a short guide, and one review meeting. 50% deposit to start, balance on delivery.</div>
+   </div>
+   <div class="step">
+    <div class="tag zh">按月</div><div class="tag en">Ongoing</div>
+    <h3 class="zh">月度财务分析 + 自动化</h3><h3 class="en">Monthly analysis and automation</h3>
+    <div class="price">RM 1,500 – 5,000 <small class="zh">/ 月</small><small class="en">/ month</small></div>
+    <ul class="zh"><li>每月管理报表和老板报表，固定日期送达</li><li>每月 1 小时复盘：数字背后该做什么决定</li><li>自动化的维护和小改动</li><li>年底资料整理好，交给你的审计所和税务代理</li></ul>
+    <ul class="en"><li>Monthly management and owner reports on a fixed date</li><li>A one-hour monthly review of the decisions behind the numbers</li><li>Upkeep and small changes to your automations</li><li>Year-end files prepared for your auditor and tax agent</li></ul>
+    <div class="foot zh">按月续约，提前 30 天通知即可停止。</div>
+    <div class="foot en">Month to month. Stop with 30 days' notice.</div>
+   </div>
+  </div>
+  <p class="basis zh">价格看三件事：每月交易量、数据现在有多乱、要接几个系统。诊断后给你书面固定报价，不按小时跳表。</p>
+  <p class="basis en">Price depends on three things: monthly transaction volume, how messy the data is today, and how many systems need connecting. You get a written fixed quote after the call, never an hourly meter.</p>
+ </div>
+</section>
+
+<section class="band" id="orgs">
+ <div class="wrap">
+  <h2 class="zh">也服务会计事务所和 NGO</h2>
+  <h2 class="en">Also for accounting firms and NGOs</h2>
+  <div class="aud">
+   <article class="org" id="firm">
+    <h3 class="zh">会计与记账事务所</h3><h3 class="en">Accounting and bookkeeping firms</h3>
+    <p class="buy zh">你买的是忙季产能、更少的重复工作和合规留痕。</p>
+    <p class="buy en">You are buying busy-season capacity, less repetitive work and a clear audit trail.</p>
+    <dl class="zh">
+     <div><dt>自动化小项目 <span>RM 3,000 – 10,000</span></dt><dd>银行对账匹配、底稿模板化、客户数据清洗</dd></div>
+     <div><dt>忙季外包 <span>按项目报价</span></dt><dd>旺季加人手，不用多养全职</dd></div>
+     <div><dt>员工半天内训 <span>RM 2,000 – 5,000</span></dt><dd>Excel、SQL 和 AI 工作流，含数据脱敏与复核规范</dd></div>
+    </dl>
+    <dl class="en">
+     <div><dt>Automation projects <span>RM 3,000 – 10,000</span></dt><dd>Bank reconciliation matching, working paper templates, client data cleaning</dd></div>
+     <div><dt>Busy-season support <span>quoted per project</span></dt><dd>Extra hands at peak without another full-time hire</dd></div>
+     <div><dt>Half-day staff training <span>RM 2,000 – 5,000</span></dt><dd>Excel, SQL and AI workflows, including data masking and review rules</dd></div>
+    </dl>
+    <p class="fine zh">每一步留痕、可复核，最终审核与签字由贵所负责。我不争取贵所的审计和报税客户。</p>
+    <p class="fine en">Every step is logged and reviewable. Final review and sign-off stay with your firm. I do not solicit your audit or tax clients.</p>
+    <a class="btn go" data-wa="firm" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">聊聊贵所的项目</span><span class="en">Talk about your firm</span></a>
+   </article>
+   <article class="org" id="ngo">
+    <h3 class="zh">NGO 与基金会</h3><h3 class="en">NGOs and foundations</h3>
+    <p class="buy zh">你买的是留住捐赠人，并让捐赠人看得到钱去了哪里。</p>
+    <p class="buy en">You are buying donor retention, and showing donors where their money went.</p>
+    <dl class="zh">
+     <div><dt>捐赠人分层与复捐分析</dt><dd>谁该维护、谁该邀请升级、谁快要流失</dd></div>
+     <div><dt>筹款仪表盘</dt><dd>各渠道效果、活动回报、捐赠人留存率</dd></div>
+     <div><dt>影响力报告</dt><dd>给捐赠人和企业 CSR / ESG 伙伴看的数据与图表</dd></div>
+     <div><dt>项目价格 <span>RM 2,000 – 8,000</span></dt><dd>按捐赠人数量和数据来源报价</dd></div>
+    </dl>
+    <dl class="en">
+     <div><dt>Donor segmentation and repeat giving</dt><dd>Who to look after, who to invite to give more, who is about to lapse</dd></div>
+     <div><dt>Fundraising dashboard</dt><dd>Channel results, campaign return and donor retention</dd></div>
+     <div><dt>Impact reporting</dt><dd>Figures and charts for donors and corporate CSR and ESG partners</dd></div>
+     <div><dt>Project price <span>RM 2,000 – 8,000</span></dt><dd>Quoted on donor count and data sources</dd></div>
+    </dl>
+    <p class="fine zh">捐赠人个人资料先脱敏再分析，名单不离开贵机构的控制。</p>
+    <p class="fine en">Donor personal data is masked before analysis, and your lists stay under your control.</p>
+    <a class="btn go" data-wa="ngo" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">聊聊捐赠人数据</span><span class="en">Talk about donor data</span></a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="zh">你的数据怎么处理</h2>
+  <h2 class="en">How your data is handled</h2>
+  <p class="lead zh">客户财务数据不会原封不动丢进 AI。流程如下：</p>
+  <p class="lead en">Client financial data never goes into AI tools as it is. This is the process:</p>
+  <ol class="flow" style="list-style:none;padding:0">
+   <li><b class="zh">签保密协议</b><b class="en">Sign an NDA</b><span class="zh">开始前先签</span><span class="en">Before anything starts</span></li>
+   <li><b class="zh">最少数据</b><b class="en">Minimum data</b><span class="zh">按清单只拿需要的</span><span class="en">Only what the checklist needs</span></li>
+   <li><b class="zh">先脱敏</b><b class="en">Mask first</b><span class="zh">姓名、IC、账号遮盖</span><span class="en">Names, IC and account numbers hidden</span></li>
+   <li class="ai"><b class="zh">分析与自动化</b><b class="en">Analyse and automate</b><span class="zh">AI 只处理脱敏后的数据</span><span class="en">AI only sees masked data</span></li>
+   <li><b class="zh">人工复核</b><b class="en">Human review</b><span class="zh">每份输出逐项核对</span><span class="en">Every output checked line by line</span></li>
+   <li><b class="zh">交付与删除</b><b class="en">Deliver and delete</b><span class="zh">按约定删除或归还数据</span><span class="en">Data deleted or returned as agreed</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band no" id="boundaries">
+ <div class="wrap">
+  <h2 class="zh">我不做的事</h2>
+  <h2 class="en">What I will not do</h2>
+  <p class="lead zh">这些界线保护你，也保护我。说清楚，合作才放心。</p>
+  <p class="lead en">These lines protect you and me. Clear limits make the work safer to buy.</p>
+  <ul class="nolist zh">
+   <li><b>不签审计报告，不做 LHDN 报税</b><span>审计意见和 Form C 等报税交给独立的持牌审计所和税务代理。</span></li>
+   <li><b>不自称特许会计师</b><span>我不是 Chartered Accountant 或 MIA 注册会计师，资格状态在下方写明。</span></li>
+   <li><b>不卖金融产品</b><span>这些服务不推荐任何基金、保险或股票，也不收产品佣金。</span></li>
+   <li><b>不代客理财，不承诺回报</b><span>不管理你的投资，不承诺保本或收益。</span></li>
+   <li><b>不保证贷款一定批</b><span>我帮你把材料准备好，批不批由银行决定。</span></li>
+   <li><b>不把未脱敏数据交给 AI</b><span>客户个人和财务资料先脱敏，再进入任何 AI 工具。</span></li>
+  </ul>
+  <ul class="nolist en">
+   <li><b>No audit opinions, no LHDN filing</b><span>Audit opinions and tax filings such as Form C go to independent licensed audit firms and tax agents.</span></li>
+   <li><b>Not a Chartered Accountant</b><span>I am not a Chartered Accountant or MIA-registered accountant. My exact status is listed below.</span></li>
+   <li><b>No financial products</b><span>These services recommend no funds, insurance or shares, and earn no product commission.</span></li>
+   <li><b>No money management, no promised returns</b><span>I do not manage your investments or promise capital protection or returns.</span></li>
+   <li><b>No guaranteed loan approval</b><span>I prepare the papers well. The bank makes the decision.</span></li>
+   <li><b>No unmasked data in AI tools</b><span>Personal and financial client data is masked before it reaches any AI tool.</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div>
+   <h2 class="zh">关于 Albert Chew 周佳通</h2>
+   <h2 class="en">About Albert Chew</h2>
+   <p class="lead zh">我在银行做了 8 年以上的信贷评估，知道银行看报表时看什么。后来考取 CFP®，现在一边读 USM 商业分析硕士（金融方向），一边考 ACCA 战略专业阶段。</p>
+   <p class="lead en">I spent more than 8 years in bank credit assessment, so I know what a bank looks for in your reports. I then qualified as a CFP® professional, and I am now completing an MSc in Business Analytics (Finance) at USM while sitting the ACCA Strategic Professional papers.</p>
+   <p class="zh">我做的事很简单：把会计的严谨、银行的眼光和数据工具放在一起，让老板每个月都看得懂自己的生意。驻槟城，可面对面服务槟城客户，全马其他地区线上服务。中文、英文报告都可以。</p>
+   <p class="en">My work is simple: accounting discipline, a banker's eye and modern data tools, so owners understand their business every month. Based in Penang, meeting Penang clients in person and serving the rest of Malaysia online. Reports in English or Chinese.</p>
+  </div>
+  <ul class="creds">
+   <li><b>Certified Financial Planner (CFP®)</b><span class="zh">FPAM · 2025 · C007828</span><span class="en">FPAM · 2025 · C007828</span></li>
+   <li class="wip"><b>MSc Business Analytics (Finance), USM</b><span class="zh">在读，预计 2027</span><span class="en">Ongoing, due 2027</span></li>
+   <li class="wip"><b>ACCA</b><span class="zh">基础阶段 9 科豁免完成，战略专业阶段在考</span><span class="en">9 Fundamentals exemptions, Strategic Professional in progress</span></li>
+   <li><b>BSc (Hons) Accounting &amp; Finance</b><span>Anglia Ruskin University · 2017</span></li>
+   <li><b class="zh">工具</b><b class="en">Tools</b><span>SQL Account · SQL · Python · Power BI · Excel</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="zh">常见问题</h2>
+  <h2 class="en">Questions owners ask</h2>
+  <div class="faq zh">
+   <div><h3>你是会计师吗？</h3><p>不是。我不是 Chartered Accountant，也不签审计报告。我做管理报表、财务分析和自动化，供你内部决策用，未经审计。审计和报税由独立持牌伙伴负责。</p></div>
+   <div><h3>我的数据安全吗？</h3><p>开始前签保密协议，只拿清单上需要的数据，先脱敏再分析，项目结束后按约定删除或归还。</p></div>
+   <div><h3>AI 算错怎么办？</h3><p>AI 只是工具。每一份报表和每一个自动化结果，交给你之前都由我人工核对，数字要能对回原始账目。</p></div>
+   <div><h3>需要换会计软件吗？</h3><p>不用。我从你现有系统导出的数据开始，例如 SQL Account、AutoCount、Excel 和银行月结单。</p></div>
+   <div><h3>能帮 e-Invoice 吗？</h3><p>可以帮你理清发票和对账流程、核对数据、自动化整理。正式提交通过你的会计系统或 LHDN MyInvois 完成。</p></div>
+   <div><h3>最短要合作多久？</h3><p>试点是一次性的，做完不续也可以。按月合作随时可停，提前 30 天通知。</p></div>
+   <div><h3>价格为什么是区间？</h3><p>交易量和数据乱的程度差别很大。诊断后给你一个书面固定价，签之前就知道总数。</p></div>
+   <div><h3>只服务槟城吗？</h3><p>槟城可以面对面，全马其他地区用视频和线上工具，交付内容一样。</p></div>
+  </div>
+  <div class="faq en">
+   <div><h3>Are you an accountant?</h3><p>No. I am not a Chartered Accountant and I do not sign audit reports. I produce management reports, analysis and automation for your internal decisions. They are not audited. Audit and tax go to independent licensed partners.</p></div>
+   <div><h3>Is my data safe?</h3><p>We sign an NDA first. I take only the data on the checklist, mask it before analysis, and delete or return it as agreed when the work ends.</p></div>
+   <div><h3>What if the AI gets it wrong?</h3><p>AI is only a tool. Every report and every automated result is checked by me before you see it, and the numbers must tie back to your books.</p></div>
+   <div><h3>Do I need new accounting software?</h3><p>No. I start from exports of the system you already use, such as SQL Account, AutoCount, Excel and bank statements.</p></div>
+   <div><h3>Can you help with e-Invoicing?</h3><p>Yes, with your invoice and reconciliation workflow, data checks and automation. Submission itself runs through your accounting system or LHDN MyInvois.</p></div>
+   <div><h3>What is the minimum commitment?</h3><p>The pilot is one-off, with no obligation to continue. The monthly service can stop with 30 days' notice.</p></div>
+   <div><h3>Why a price range?</h3><p>Volume and data quality vary a lot. After the call you get a written fixed price, so you know the total before you sign.</p></div>
+   <div><h3>Only in Penang?</h3><p>Penang clients can meet in person. The rest of Malaysia is served by video and online tools, with the same deliverables.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band final" id="contact">
+ <div class="wrap">
+  <div>
+   <h2 class="zh">先聊 20 分钟，合适再谈钱。</h2>
+   <h2 class="en">Talk for 20 minutes. Discuss money only if it fits.</h2>
+   <p class="lead zh">WhatsApp 告诉我你做什么生意、现在用什么会计软件、最头痛的一件事。我会在一个工作日内回复。</p>
+   <p class="lead en">Send me your line of business, the accounting software you use and your biggest headache. I reply within one working day.</p>
+   <div class="ctas"><a class="btn go" data-wa="sme" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">WhatsApp 预约诊断</span><span class="en">Book on WhatsApp</span></a></div>
+  </div>
+  <ul class="contact">
+   <li><span>WhatsApp</span><a data-wa="sme" href="https://wa.me/60142771613">014-277 1613</a></li>
+   <li><span class="zh">电话</span><span class="en">Phone</span><a href="tel:+60142771613">+60 14-277 1613</a></li>
+   <li><span class="zh">邮箱</span><span class="en">Email</span><a href="mailto:kahthong@hotmail.co.uk">kahthong@hotmail.co.uk</a></li>
+   <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/albertkahthongchew/">linkedin.com/in/albertkahthongchew</a></li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+ <div class="wrap">
+  <p><b>Albert Chew Consultancy Service Enterprise</b> · <span class="zh">马来西亚槟城</span><span class="en">Penang, Malaysia</span></p>
+  <p class="zh">本页内容不构成投资、税务或法律意见。管理报表与分析供内部决策使用，未经审计。你通过 WhatsApp 或邮件提供的资料只用于回复你的询问。</p>
+  <p class="en">Nothing on this page is investment, tax or legal advice. Management reports and analysis are for internal decisions and are not audited. Details you send by WhatsApp or email are used only to reply to your enquiry.</p>
+ </div>
+</footer>
+
+<div class="mobar"><a class="btn go" data-wa="sme" href="https://wa.me/60142771613"><svg class="wa"><use href="#wa"/></svg><span class="zh">WhatsApp 预约 20 分钟诊断</span><span class="en">Book a 20-minute call</span></a></div>
+
+<script>
+{
+ const WA = '60142771613';
+ const MSG = {
+  sme: {zh: '你好 Albert，我想预约 20 分钟财务诊断。我的生意是做：', en: 'Hi Albert, I would like to book a 20-minute finance diagnostic. My business is in:'},
+  firm: {zh: '你好 Albert，我们是会计/记账事务所，想聊自动化或忙季外包。', en: 'Hi Albert, we are an accounting firm and would like to discuss automation or busy-season support.'},
+  ngo: {zh: '你好 Albert，我们是 NGO/基金会，想了解捐赠人分析和筹款仪表盘。', en: 'Hi Albert, we are an NGO and would like to know more about donor analysis and a fundraising dashboard.'}
+ };
+ const root = document.documentElement;
+ const bz = document.getElementById('lang-zh');
+ const be = document.getElementById('lang-en');
+ let lang = 'zh';
+
+ const setLang = (l, save) => {
+  lang = l === 'en' ? 'en' : 'zh';
+  root.lang = lang === 'en' ? 'en' : 'zh-Hans';
+  bz.setAttribute('aria-pressed', String(lang === 'zh'));
+  be.setAttribute('aria-pressed', String(lang === 'en'));
+  document.querySelectorAll('[data-wa]').forEach(a => {
+   const m = MSG[a.dataset.wa] || MSG.sme;
+   a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m[lang]);
+  });
+  if (save) { try { localStorage.setItem('ac-lang', lang); } catch (e) {} }
+ };
+
+ // Links: #en, #zh, #firm, #ngo, or combined like #en-firm. Self-hosted also reads ?lang=en.
+ const route = () => {
+  const tokens = location.hash.slice(1).toLowerCase().split('-');
+  if (tokens.includes('en')) setLang('en', false);
+  else if (tokens.includes('zh')) setLang('zh', false);
+  const target = tokens.filter(t => t !== 'en' && t !== 'zh').map(t => document.getElementById(t)).find(Boolean);
+  if (tokens.length > 1 && target) target.scrollIntoView();
+ };
+
+ let start = 'zh';
+ try { start = localStorage.getItem('ac-lang') || start; } catch (e) {}
+ const q = new URLSearchParams(location.search).get('lang');
+ if (q) start = q;
+ setLang(start, false);
+ route();
+ addEventListener('hashchange', route);
+ bz.addEventListener('click', () => setLang('zh', true));
+ be.addEventListener('click', () => setLang('en', true));
+}
+</script>
+</body>
+</html>
