@@ -10,6 +10,13 @@ Custom skills and subagents for Claude Code. Open this folder in Claude Code (or
 | **social-media-suite** | LinkedIn, Instagram, Facebook and Xiaohongshu (XHS) posts, calendars and repurposing | `.claude/skills/social-media-suite` |
 | **open-seo** | Free SEO audits (script), keyword research, content briefs, schema, local SEO | `.claude/skills/open-seo` |
 
+## Business assets
+
+| File | What it is |
+|---|---|
+| `site/index.html` | Bilingual (中文/EN) landing page for SME finance analysis and automation. Deploy notes in `site/README.md` |
+| `docs/ideal-customers.md` | Ideal customer profiles, lead scoring, outreach scripts and pre-launch risk list (internal) |
+
 ## Setup
 
 ```bash
