@@ -1,3 +1,40 @@
 {
-  "enabledMcpjsonServers": ["whatsapp-business"]
+  "enabledMcpjsonServers": ["whatsapp-business"],
+  "extraKnownMarketplaces": {
+    "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } },
+    "heydamir": { "source": { "source": "github", "repo": "heydamir/unslop" } },
+    "egm": { "source": { "source": "github", "repo": "google/elephant-goldfish-model" } },
+    "higgsfield": { "source": { "source": "github", "repo": "higgsfield-ai/skills" } },
+    "mcp-for-blender": { "source": { "source": "github", "repo": "ahujasid/mcp-for-blender" } },
+    "karpathy-skills": { "source": { "source": "github", "repo": "multica-ai/andrej-karpathy-skills" } },
+    "graphify": { "source": { "source": "github", "repo": "Graphify-Labs/graphify" } },
+    "lemolab": { "source": { "source": "github", "repo": "lemomo-ai/lemo-opuscar" } },
+    "last30days-skill": { "source": { "source": "github", "repo": "mvanhorn/last30days-skill" } },
+    "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC" } },
+    "rea": { "source": { "source": "github", "repo": "morluto/rea" } },
+    "agricidaniel-claude-seo": { "source": { "source": "github", "repo": "AgriciDaniel/claude-seo" } },
+    "thedotmack": { "source": { "source": "github", "repo": "thedotmack/claude-mem" } },
+    "caveman": { "source": { "source": "github", "repo": "JuliusBrussee/caveman" } }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "unslop@heydamir": true,
+    "egm@egm": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "higgsfield@higgsfield": true,
+    "hyperframes@claude-plugins-official": true,
+    "mcp-for-blender@mcp-for-blender": true,
+    "playwright@claude-plugins-official": true,
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "graphify@graphify": true,
+    "lemo-opuscar@lemolab": true,
+    "last30days@last30days-skill": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "rea@rea": true,
+    "claude-seo@agricidaniel-claude-seo": true,
+    "superpowers@claude-plugins-official": true,
+    "caveman@caveman": true,
+    "ecc@ecc": false,
+    "claude-mem@thedotmack": false
+  }
 }

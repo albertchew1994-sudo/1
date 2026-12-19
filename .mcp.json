@@ -3,6 +3,11 @@
     "whatsapp-business": {
       "type": "http",
       "url": "https://mcp.facebook.com/whatsapp_business_tools"
+    },
+    "craft-anything": {
+      "type": "stdio",
+      "command": "craft-anything-cli",
+      "args": ["mcp"]
     }
   }
 }
