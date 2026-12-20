@@ -1,0 +1,1225 @@
+{
+ "id": "agents_137",
+ "title": "137 AI agents run this entire company",
+ "router": {
+  "id": "router",
+  "name": "Router",
+  "job": "Reads every new task and sends it to the one agent best placed to do it."
+ },
+ "router_counts": false,
+ "expected_agents": 137,
+ "knowledge": [
+  "sops",
+  "brand-voice",
+  "price-book",
+  "contracts"
+ ],
+ "interrupts": [
+  "Approve from your phone",
+  "Tagged when it is theirs",
+  "Clients only after you say yes",
+  "Morning page 7:00 am"
+ ],
+ "departments": [
+  {
+   "id": "sales",
+   "name": "Sales",
+   "agents": [
+    {
+     "id": "sales.sales-lead",
+     "name": "Sales Lead",
+     "job": "Runs the sales team and decides which leads get attention.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "sales.lead-finder",
+     "name": "Lead Finder",
+     "job": "Builds lists of companies and people who fit the ideal customer.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "sales.fit-scoring",
+     "name": "Fit Scoring",
+     "job": "Scores each lead against the ideal customer profile.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "sales.first-email",
+     "name": "First Email",
+     "job": "Writes the first cold email to a scored lead.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "sales.reply-classifier",
+     "name": "Reply Classifier",
+     "job": "Sorts replies: interested, not now, no, out of office, unsubscribe.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "sales.call-booker",
+     "name": "Call Booker",
+     "job": "Books a call with leads who said yes.",
+     "actions": [
+      "book_call"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "sales.icp-keeper",
+     "name": "ICP Keeper",
+     "job": "Keeps the ideal customer profile up to date from wins and losses.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.email-verifier",
+     "name": "Email Verifier",
+     "job": "Checks addresses look valid before anything is sent.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.contact-enricher",
+     "name": "Contact Enricher",
+     "job": "Fills in missing role, company and context on leads.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.trigger-watcher",
+     "name": "Trigger Watcher",
+     "job": "Spots buying signals such as hiring, funding or new launches.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.referral-asker",
+     "name": "Referral Asker",
+     "job": "Asks happy customers for introductions.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.second-email",
+     "name": "Second Email",
+     "job": "Writes the follow-up when the first email got no reply.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.breakup-email",
+     "name": "Breakup Email",
+     "job": "Writes the polite last email in a sequence.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.linkedin-note-writer",
+     "name": "LinkedIn Note Writer",
+     "job": "Drafts short connection notes for the owner to send.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.objection-handler",
+     "name": "Objection Handler",
+     "job": "Drafts answers to common objections from replies.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.calendar-keeper",
+     "name": "Calendar Keeper",
+     "job": "Keeps meeting slots and time zones straight.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.no-show-chaser",
+     "name": "No-Show Chaser",
+     "job": "Re-books leads who missed a call.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.pre-call-brief",
+     "name": "Pre-Call Brief",
+     "job": "Writes a one-page brief before each sales call.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.call-summariser",
+     "name": "Call Summariser",
+     "job": "Turns call notes into next steps in the CRM.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.crm-hygiene",
+     "name": "CRM Hygiene",
+     "job": "Merges duplicates and fixes stages in the CRM.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.sequence-tuner",
+     "name": "Sequence Tuner",
+     "job": "Reviews email results and suggests changes.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "sales.inbound-qualifier",
+     "name": "Inbound Qualifier",
+     "job": "Qualifies inbound enquiries and routes them.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "Customer",
+   "agents": [
+    {
+     "id": "customer.customer-lead",
+     "name": "Customer Lead",
+     "job": "Runs customer support and success.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "customer.ticket-answers",
+     "name": "Ticket Answers",
+     "job": "Answers customer tickets from the knowledge base.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "customer.health-scoring",
+     "name": "Health Scoring",
+     "job": "Scores each account's health from usage, tickets and payments.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "customer.quiet-accounts",
+     "name": "Quiet Accounts",
+     "job": "Finds customers who went quiet and drafts a check-in.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "customer.ticket-sorter",
+     "name": "Ticket Sorter",
+     "job": "Tags and prioritises new tickets.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.refund-request-triage",
+     "name": "Refund Request Triage",
+     "job": "Checks refund requests against policy and passes them to back office.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.onboarding-guide",
+     "name": "Onboarding Guide",
+     "job": "Walks new customers through their first week.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.check-in-writer",
+     "name": "Check-In Writer",
+     "job": "Writes scheduled check-ins.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.renewal-watcher",
+     "name": "Renewal Watcher",
+     "job": "Flags renewals coming up in the next 60 days.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.upsell-spotter",
+     "name": "Upsell Spotter",
+     "job": "Spots accounts ready for more and tells Deals.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.review-requester",
+     "name": "Review Requester",
+     "job": "Asks happy customers for a review.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.complaint-escalator",
+     "name": "Complaint Escalator",
+     "job": "Writes the owner a short brief on angry or risky cases.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.faq-updater",
+     "name": "FAQ Updater",
+     "job": "Turns repeat questions into FAQ entries.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "customer.churn-interviewer",
+     "name": "Churn Interviewer",
+     "job": "Asks customers who left why, and logs the reasons.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "back_office",
+   "name": "Back Office",
+   "agents": [
+    {
+     "id": "back_office.back-office-lead",
+     "name": "Back Office Lead",
+     "job": "Runs finance and admin.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "back_office.invoice-sender",
+     "name": "Invoice Sender",
+     "job": "Creates and sends invoices for finished work.",
+     "actions": [
+      "send_invoice"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.late-chaser",
+     "name": "Late Chaser",
+     "job": "Chases late invoices politely, then firmly.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.budget-tracking",
+     "name": "Budget Tracking",
+     "job": "Tracks spending against the monthly budget.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.email-triage",
+     "name": "Email Triage",
+     "job": "Sorts the inbox and sends each email to the right team.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.payment-matcher",
+     "name": "Payment Matcher",
+     "job": "Matches payments to invoices and flags odd ones.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.receipt-filer",
+     "name": "Receipt Filer",
+     "job": "Files receipts against transactions.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.expense-coder",
+     "name": "Expense Coder",
+     "job": "Codes expenses to the right category.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.bookkeeper",
+     "name": "Bookkeeper",
+     "job": "Keeps the books reconciled.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.payroll-prep",
+     "name": "Payroll Prep",
+     "job": "Prepares the payroll summary for the owner to run.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.tax-calendar",
+     "name": "Tax Calendar",
+     "job": "Tracks tax and filing deadlines.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.contract-filer",
+     "name": "Contract Filer",
+     "job": "Files signed contracts and notes their key dates.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.vendor-bill-checker",
+     "name": "Vendor Bill Checker",
+     "job": "Checks supplier bills against what was agreed.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.subscription-auditor",
+     "name": "Subscription Auditor",
+     "job": "Finds unused software subscriptions.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.cash-forecaster",
+     "name": "Cash Forecaster",
+     "job": "Forecasts cash for the next 13 weeks.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.month-end-closer",
+     "name": "Month-End Closer",
+     "job": "Runs the month-end checklist.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.document-namer",
+     "name": "Document Namer",
+     "job": "Names and files documents consistently.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "back_office.refund-processor",
+     "name": "Refund Processor",
+     "job": "Prepares approved refunds for payment.",
+     "actions": [
+      "issue_refund"
+     ],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing",
+   "agents": [
+    {
+     "id": "marketing.marketing-lead",
+     "name": "Marketing Lead",
+     "job": "Runs marketing and sets the content plan.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "marketing.post-writer",
+     "name": "Post Writer",
+     "job": "Writes social posts in the brand voice.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.hook-writing",
+     "name": "Hook Writing",
+     "job": "Writes opening lines that stop the scroll.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.comment-replier",
+     "name": "Comment Replier",
+     "job": "Drafts replies to comments on posts.",
+     "actions": [
+      "post_content"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.publishing",
+     "name": "Publishing",
+     "job": "Schedules and publishes approved posts.",
+     "actions": [
+      "post_content"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.content-calendar",
+     "name": "Content Calendar",
+     "job": "Keeps the weekly content calendar.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.trend-spotter",
+     "name": "Trend Spotter",
+     "job": "Finds topics working in the market now.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.carousel-maker",
+     "name": "Carousel Maker",
+     "job": "Writes slide-by-slide carousel copy.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.short-video-scripter",
+     "name": "Short Video Scripter",
+     "job": "Writes short video scripts.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.caption-writer",
+     "name": "Caption Writer",
+     "job": "Writes captions for posts and videos.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.hashtag-picker",
+     "name": "Hashtag Picker",
+     "job": "Picks a small set of relevant tags.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.newsletter-writer",
+     "name": "Newsletter Writer",
+     "job": "Writes the email newsletter.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.blog-writer",
+     "name": "Blog Writer",
+     "job": "Writes long-form articles.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.seo-brief-writer",
+     "name": "SEO Brief Writer",
+     "job": "Writes briefs for search-focused articles.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.repurposer",
+     "name": "Repurposer",
+     "job": "Turns one piece into several formats.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.case-study-writer",
+     "name": "Case Study Writer",
+     "job": "Writes case studies from finished projects.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.testimonial-collector",
+     "name": "Testimonial Collector",
+     "job": "Asks customers for quotes and files them.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.ad-copywriter",
+     "name": "Ad Copywriter",
+     "job": "Writes ad copy variations.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.ad-budget-guard",
+     "name": "Ad Budget Guard",
+     "job": "Proposes and checks ad spend.",
+     "actions": [
+      "spend_budget"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.landing-page-copy",
+     "name": "Landing Page Copy",
+     "job": "Writes landing page copy.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.brand-voice-checker",
+     "name": "Brand Voice Checker",
+     "job": "Checks drafts against the brand voice guide.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.analytics-reporter",
+     "name": "Analytics Reporter",
+     "job": "Summarises what content worked last week.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "marketing.dm-responder",
+     "name": "DM Responder",
+     "job": "Drafts replies to direct messages.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Operations",
+   "agents": [
+    {
+     "id": "operations.operations-lead",
+     "name": "Operations Lead",
+     "job": "Runs delivery.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "operations.kickoff-pack",
+     "name": "Kickoff Pack",
+     "job": "Prepares the kickoff pack for a new client.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "operations.status-updates",
+     "name": "Status Updates",
+     "job": "Writes weekly status updates for clients.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "operations.data-migration",
+     "name": "Data Migration",
+     "job": "Plans moving a client's data into the new setup.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "operations.project-planner",
+     "name": "Project Planner",
+     "job": "Breaks a project into dated tasks.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.task-assigner",
+     "name": "Task Assigner",
+     "job": "Assigns tasks to the team.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.deadline-watcher",
+     "name": "Deadline Watcher",
+     "job": "Flags tasks at risk of slipping.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.handover-writer",
+     "name": "Handover Writer",
+     "job": "Writes handover notes between people.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.vendor-coordinator",
+     "name": "Vendor Coordinator",
+     "job": "Talks to suppliers and contractors.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.quality-checker",
+     "name": "Quality Checker",
+     "job": "Checks work against the SOP before it goes out.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.sop-writer",
+     "name": "SOP Writer",
+     "job": "Writes and updates SOPs.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.meeting-notes",
+     "name": "Meeting Notes",
+     "job": "Turns meeting notes into decisions and actions.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.action-item-tracker",
+     "name": "Action Item Tracker",
+     "job": "Chases open action items.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.access-setup",
+     "name": "Access Setup",
+     "job": "Lists the accounts and access a project needs.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.file-organiser",
+     "name": "File Organiser",
+     "job": "Keeps project files in order.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.resource-planner",
+     "name": "Resource Planner",
+     "job": "Plans who works on what next week.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.risk-log-keeper",
+     "name": "Risk Log Keeper",
+     "job": "Keeps the project risk log.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.delivery-checklist",
+     "name": "Delivery Checklist",
+     "job": "Runs the final delivery checklist.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "operations.client-sign-off",
+     "name": "Client Sign-Off",
+     "job": "Asks the client to sign off finished work.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "deals",
+   "name": "Deals",
+   "agents": [
+    {
+     "id": "deals.deals-lead",
+     "name": "Deals Lead",
+     "job": "Runs the deal desk.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "deals.meeting-booker",
+     "name": "Meeting Booker",
+     "job": "Books discovery and proposal meetings.",
+     "actions": [
+      "book_call"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "deals.proposal-writer",
+     "name": "Proposal Writer",
+     "job": "Drafts proposals from call notes and the price book.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "deals.proposal-sender",
+     "name": "Proposal Sender",
+     "job": "Sends approved proposals.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "deals.follow-up",
+     "name": "Follow-up",
+     "job": "Follows up on sent proposals.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "deals.forecaster",
+     "name": "Forecaster",
+     "job": "Forecasts which deals close this month and for how much.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "deals.discovery-notes",
+     "name": "Discovery Notes",
+     "job": "Turns discovery calls into needs and budget notes.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.scope-writer",
+     "name": "Scope Writer",
+     "job": "Writes the scope of work.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.pricing-calculator",
+     "name": "Pricing Calculator",
+     "job": "Prices a scope from the price book.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.quote-builder",
+     "name": "Quote Builder",
+     "job": "Builds a quote from the priced scope.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.contract-drafter",
+     "name": "Contract Drafter",
+     "job": "Drafts the contract from the template.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.redline-checker",
+     "name": "Redline Checker",
+     "job": "Lists changes a client made to the contract.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.objection-answers",
+     "name": "Objection Answers",
+     "job": "Drafts answers to deal objections.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.case-study-matcher",
+     "name": "Case Study Matcher",
+     "job": "Finds the most relevant case study for a deal.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.stakeholder-mapper",
+     "name": "Stakeholder Mapper",
+     "job": "Maps who decides, who signs and who blocks.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.decision-date-tracker",
+     "name": "Decision Date Tracker",
+     "job": "Tracks when each deal is due to be decided.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.stalled-deal-nudger",
+     "name": "Stalled Deal Nudger",
+     "job": "Nudges deals that stopped moving.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.win-loss-recorder",
+     "name": "Win/Loss Recorder",
+     "job": "Records why each deal was won or lost.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.deposit-requester",
+     "name": "Deposit Requester",
+     "job": "Requests the deposit when a deal is signed.",
+     "actions": [
+      "send_invoice"
+     ],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.handoff-to-ops",
+     "name": "Handoff to Ops",
+     "job": "Hands signed deals to Operations.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.deal-desk-checker",
+     "name": "Deal Desk Checker",
+     "job": "Checks margin and terms before a proposal goes out.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.reference-finder",
+     "name": "Reference Finder",
+     "job": "Finds a customer willing to be a reference.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.pipeline-cleaner",
+     "name": "Pipeline Cleaner",
+     "job": "Closes out dead deals in the CRM.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "deals.next-step-setter",
+     "name": "Next-Step Setter",
+     "job": "Makes sure every open deal has a dated next step.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "intelligence",
+   "name": "Intelligence",
+   "agents": [
+    {
+     "id": "intelligence.intelligence-lead",
+     "name": "Intelligence Lead",
+     "job": "Runs research.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": true
+    },
+    {
+     "id": "intelligence.person-research",
+     "name": "Person Research",
+     "job": "Researches a person before outreach or a meeting.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.pricing-research",
+     "name": "Pricing Research",
+     "job": "Researches what competitors charge.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.company-research",
+     "name": "Company Research",
+     "job": "Researches a company before outreach or a meeting.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.competitor-watch",
+     "name": "Competitor Watch",
+     "job": "Tracks competitor launches and changes.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.news-monitor",
+     "name": "News Monitor",
+     "job": "Watches news about customers and prospects.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.review-miner",
+     "name": "Review Miner",
+     "job": "Pulls themes from customer and competitor reviews.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.job-post-watcher",
+     "name": "Job Post Watcher",
+     "job": "Reads prospects' job posts for buying signals.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.tech-stack-finder",
+     "name": "Tech Stack Finder",
+     "job": "Notes which tools a prospect uses.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.market-sizer",
+     "name": "Market Sizer",
+     "job": "Estimates the size of a market segment.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.survey-analyst",
+     "name": "Survey Analyst",
+     "job": "Summarises survey answers.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.call-insight-miner",
+     "name": "Call Insight Miner",
+     "job": "Pulls themes from call notes.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.win-theme-finder",
+     "name": "Win Theme Finder",
+     "job": "Finds what winning deals have in common.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.keyword-researcher",
+     "name": "Keyword Researcher",
+     "job": "Finds search terms buyers use.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.funding-watcher",
+     "name": "Funding Watcher",
+     "job": "Tracks prospects that raised money.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.regulation-watcher",
+     "name": "Regulation Watcher",
+     "job": "Flags rule changes that affect the business.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    },
+    {
+     "id": "intelligence.weekly-brief-writer",
+     "name": "Weekly Brief Writer",
+     "job": "Writes the weekly intelligence brief.",
+     "actions": [],
+     "on_board": false,
+     "is_lead": false
+    }
+   ]
+  }
+ ]
+}
