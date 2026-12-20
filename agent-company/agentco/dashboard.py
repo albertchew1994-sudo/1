@@ -10,7 +10,7 @@ import html
 import secrets
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from agentco.approvals import approve, describe, reject
@@ -171,6 +171,9 @@ class App:
 
 def make_handler(app: App):
     class Handler(BaseHTTPRequestHandler):
+        # Browsers open spare connections and leave them idle. Drop any that send nothing.
+        timeout = 15
+
         def log_message(self, *args):  # keep the console quiet
             pass
 
@@ -235,9 +238,16 @@ def make_handler(app: App):
     return Handler
 
 
+def make_server(app: App, port: int) -> ThreadingHTTPServer:
+    """One thread per connection, so an idle browser connection can't block the page."""
+    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
+    server.daemon_threads = True
+    return server
+
+
 def serve(ws: Workspace, port: int = 8765, worker: bool = True, interval: int = 20) -> None:
     app = App(ws, worker=worker, interval=interval)
-    server = HTTPServer(("127.0.0.1", port), make_handler(app))
+    server = make_server(app, port)
     app.start_worker()
     print(f"Dashboard: http://127.0.0.1:{server.server_address[1]}/   (Ctrl+C to stop)")
     try:

@@ -1,11 +1,11 @@
 import http.client
 import threading
-from http.server import HTTPServer
+import socket
 from urllib.parse import urlencode
 
 import pytest
 
-from agentco.dashboard import App, make_handler
+from agentco.dashboard import App, make_server
 from agentco.runner import Company
 
 
@@ -14,7 +14,7 @@ def server(ws53):
     co = Company(ws53)
     co.run_task(co.submit("Reply to jo@example.com", agent_id="cro.speed-responder"))
     app = App(ws53, worker=False)
-    srv = HTTPServer(("127.0.0.1", 0), make_handler(app))
+    srv = make_server(app, 0)
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     yield app, srv.server_address[1]
@@ -70,3 +70,14 @@ def test_html_is_escaped(server):
     app.store.log("x", "<script>alert(1)</script>", "d")
     _, body = req(port, "GET", "/log")
     assert "<script>alert(1)</script>" not in body
+
+
+def test_idle_browser_connection_does_not_block_pages(server):
+    """Browsers pre-open a connection and send nothing on it. The page must still load."""
+    _, port = server
+    idle = socket.create_connection(("127.0.0.1", port))
+    try:
+        status, _ = req(port, "GET", "/")
+        assert status == 200
+    finally:
+        idle.close()
