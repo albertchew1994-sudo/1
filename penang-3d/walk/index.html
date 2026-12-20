@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk the Penang heritage halls</title>
+<meta name="claude:search" content="A first-person 3D walk-through of George Town's Town Hall and City Hall in Penang, modelled in Blender to map scale. Walk with an on-screen thumb stick and drag to look, or switch to an overview you can orbit. A yellow hall with a terracotta roof and a white Baroque hall with slate roofs and a cupola face a tree-lined green, with a mini-map showing where you stand. Like a virtual tour or an architectural walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--chip:rgba(22,25,30,.74);--line:rgba(255,255,255,.18);--yellow:#e8c560;--terra:#b65a36;--slate:#2b3139}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#a9c8e8;color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+a{color:var(--yellow)}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* loading cover */
+#load{position:fixed;inset:0;z-index:20;display:grid;place-items:end start;background:var(--slate) center/cover no-repeat;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#load::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,28,0) 25%,rgba(20,23,28,.92) 78%)}
+#load>div{position:relative;max-width:620px}
+#load h1{font:600 clamp(32px,7vw,52px)/1.05 Cinzel,Georgia,serif;margin:0 0 12px}
+#load p{margin:0 0 14px;color:#e9e6de;max-width:34em}
+#bar{height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin:18px 0 8px}
+#bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .2s}
+#status{font-size:14px;color:#d6d2c8}
+#go{display:none;margin-top:16px;min-height:48px;padding:0 26px;border:0;border-radius:24px;background:var(--yellow);color:#231d10;font-weight:600}
+#load.ready #go{display:inline-block}
+#load.ready #bar{display:none}
+#load small{display:block;margin-top:14px;font-size:13px;color:#bdb8ad}
+
+/* HUD */
+#top{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+  display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#title{padding:8px 12px;pointer-events:auto}
+#title b{display:block;font:600 15px/1.2 Cinzel,Georgia,serif}
+#title span{display:block;font-size:13px;color:#d9d5cc;white-space:nowrap}
+#top .sp{flex:1}
+#top button{pointer-events:auto;min-width:44px;min-height:44px;padding:0 12px}
+#go2[aria-expanded=true]{background:var(--yellow);color:#231d10;border-color:var(--yellow)}
+#map{position:fixed;z-index:5;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 54px);
+  width:126px;border-radius:10px;border:1px solid var(--line);background:#1d2126;cursor:pointer;touch-action:manipulation}
+#map.big{width:min(78vw,420px)}
+#places{position:fixed;z-index:8;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 54px);
+  display:none;flex-direction:column;gap:6px;padding:8px;width:220px}
+#places.open{display:flex}
+#places button{min-height:44px;padding:0 14px;text-align:left;border:1px solid transparent;border-radius:10px;background:none}
+#places button:hover{background:rgba(255,255,255,.08)}
+#places button.on{border-color:var(--yellow)}
+#places hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+#hint{position:fixed;z-index:4;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 8px);transform:translateX(-50%);
+  padding:8px 14px;font-size:14px;text-align:center;pointer-events:none;transition:opacity .6s;width:max-content;max-width:calc(100vw - 24px)}
+#hint.gone{opacity:0}
+#stick{position:fixed;z-index:6;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+  background:rgba(20,23,28,.25);display:none;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(232,197,96,.9)}
+
+/* info sheet */
+#info{position:fixed;z-index:30;inset:0;display:none;place-items:center;background:rgba(10,12,15,.55);padding:16px}
+#info.open{display:grid}
+#info article{background:#f7f4ec;color:#1c1a17;border-radius:16px;max-width:560px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;
+  padding:22px 22px 18px;-webkit-user-select:text;user-select:text;touch-action:pan-y}
+#info h2{font:600 26px/1.1 Cinzel,Georgia,serif;margin:0 0 6px}
+#info h3{font-size:17px;margin:16px 0 2px}
+#info p{margin:0 0 8px}
+#info .k{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:15px}
+#info .k b{color:#7a4a12}
+#info a{color:#8a4a20}
+#info .close{float:right;min-width:44px;min-height:44px;border:0;border-radius:22px;background:#e6e0d2;font-size:22px;line-height:1}
+#info small{display:block;margin-top:14px;color:#5d574d;font-size:13px}
+@media (prefers-reduced-motion:reduce){#bar i,#hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D view of the two halls"></canvas>
+
+<div id="load">
+  <div>
+    <h1>Town Hall &amp; City Hall, George Town</h1>
+    <p>Both halls built in Blender at map scale, with the Padang and the streets around them. Walk the Padang side at eye height, then step under City Hall's porch or into Town Hall's arcade.</p>
+    <div id="bar"><i></i></div>
+    <div id="status">Loading the model…</div>
+    <button id="go" type="button">Start walking</button>
+    <small>An artist's impression, not a survey: plans from OpenStreetMap, heights and details estimated from photos.</small>
+  </div>
+</div>
+
+<div id="top">
+  <div id="title" class="chip"><b>Penang heritage halls</b><span>Map scale · eye level 1.6 m</span></div>
+  <div class="sp"></div>
+  <button id="go2" class="chip" type="button" aria-expanded="false" aria-controls="places">Go to</button>
+  <button id="about" class="chip" type="button" aria-label="About this model">i</button>
+</div>
+<canvas id="map" width="252" height="332" aria-label="Map: tap to enlarge"></canvas>
+<div id="stick"><i></i></div>
+<div id="hint" class="chip"></div>
+<nav id="places" class="chip" aria-label="Go to"></nav>
+
+<div id="info" role="dialog" aria-modal="true" aria-labelledby="ih">
+  <article>
+    <button class="close" type="button" aria-label="Close">×</button>
+    <h2 id="ih">What is to scale</h2>
+    <p>This is an artist's impression built to measured footprints. The ground plans are measured; heights and details are not.</p>
+    <h3>Measured: the ground plans</h3>
+    <p>Both outlines come from OpenStreetMap and are accurate to about a metre. The streets, the Padang, the tree positions and the neighbouring blocks come from the same map.</p>
+    <div class="k" id="dims"></div>
+    <h3>Estimated: heights and façades</h3>
+    <p>Heights and every moulding, window and roof were read from two drone photos and scaled up to fit the measured plan. Treat heights as roughly ±15%. The porch, the portico and the backs of both buildings are best guesses. Neighbours are plain blocks.</p>
+    <h3>Not built: the interiors</h3>
+    <p>You can walk under City Hall's carriage porch and into Town Hall's ground-floor arcade. The doors lead nowhere: the rooms would need floor plans, interior photos or a scan.</p>
+    <h3>Controls</h3>
+    <p>Phone: left thumb walks (push to the edge to run), right thumb looks. Computer: drag to look, WASD or arrow keys to walk, Shift to run. Overview: drag to orbit, pinch or scroll to zoom.</p>
+    <small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via Overture Maps Foundation release 2026-12-16.0. Modelled with Blender 5.3; shown with three.js.</small>
+  </article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const EYE = 1.6, RAD = 0.3, WALK = 1.4, RUN = 4;
+const touchy = matchMedia('(pointer:coarse)').matches;
+
+// ---------- three.js scene (three: x = east, y = up, z = south; Blender: X = east, Y = north)
+const canvas = $('c');
+const R = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.outputEncoding = THREE.sRGBEncoding;
+R.toneMapping = THREE.ACESFilmicToneMapping;
+R.toneMappingExposure = 1.15;
+R.shadowMap.enabled = true;
+R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.shadowMap.autoUpdate = false;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#a9c8e8');
+scene.fog = new THREE.Fog('#bcd3e8', 160, 900);
+const cam = new THREE.PerspectiveCamera(70, 1, 0.1, 3000);
+cam.rotation.order = 'YXZ';
+scene.add(new THREE.HemisphereLight('#e4f0fb', '#8a8170', 0.75));
+const sun = new THREE.DirectionalLight('#fff1dc', 1.7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -170, right: 170, top: 170, bottom: -170, near: 1, far: 700});
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
+scene.add(sun, sun.target);
+const orbit = new THREE.OrbitControls(cam, canvas);
+orbit.enabled = false; orbit.enableDamping = true; orbit.maxPolarAngle = 1.45; orbit.minDistance = 15; orbit.maxDistance = 520;
+
+// ---------- state
+const S = {x: 0, z: 0, yaw: 0, pitch: 0, mode: 'walk'};
+let G = null, M = null, places = [], NRM = null, MID = null, saved = null, ready = false;
+const keys = {}, stick = {x: 0, y: 0, id: null}, look = new Map();
+if (location.search.includes('debug')) window.walk = {S, free: (x, z) => free(x, z)};   // local testing only
+
+// ---------- collision mask: white = wall, 0.25 m cells
+const blocked = (x, z) => {
+  const i = Math.floor((x - G.x0) / G.cell), j = Math.floor((G.y1 + z) / G.cell);
+  return i < 0 || j < 0 || i >= G.w || j >= G.h || G.a[j * G.w + i] === 1;
+};
+const RING = [[0, 0], [RAD, 0], [-RAD, 0], [0, RAD], [0, -RAD], [.21, .21], [-.21, .21], [.21, -.21], [-.21, -.21]];
+const free = (x, z) => RING.every(([dx, dz]) => !blocked(x + dx, z + dz));
+
+// ---------- places, from Blender coordinates [x, y, look x, look y]
+function setPlaces(v) {
+  const c = v['City Hall'], m = v['The Padang'];
+  const nx = c[0] - c[2], ny = c[1] - c[3], n = Math.hypot(nx, ny);
+  NRM = {x: nx / n, z: -ny / n};
+  MID = {x: m[2], z: -m[3]};
+  places = [
+    ['City Hall', 'City Hall front'], ['City Hall porch', 'City Hall porch'],
+    ['Town Hall', 'Town Hall front'], ['Town Hall portico', 'Town Hall arcade'], ['The Padang', 'The Padang']
+  ].map(([k, label]) => ({label, x: v[k][0], z: -v[k][1], tx: v[k][2], tz: -v[k][3]}));
+  $('places').innerHTML = places.map((p, i) => `<button type="button" data-i="${i}">${p.label}</button>`).join('') +
+    '<hr><button type="button" id="mode">Overview from above</button>';
+  $('mode').addEventListener('click', () => { menu(false); setMode(S.mode === 'walk' ? 'overview' : 'walk'); });
+}
+const menu = open => { $('places').classList.toggle('open', open); $('go2').setAttribute('aria-expanded', open); };
+$('go2').addEventListener('click', () => menu(!$('places').classList.contains('open')));
+canvas.addEventListener('pointerdown', () => menu(false));
+function goTo(p) {
+  S.x = p.x; S.z = p.z; S.yaw = Math.atan2(-(p.tx - p.x), -(p.tz - p.z)); S.pitch = 0.08;
+  setMode('walk');
+  document.querySelectorAll('#places button').forEach(b => b.classList.toggle('on', places[b.dataset.i] === p));
+}
+$('places').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { menu(false); goTo(places[b.dataset.i]); } });
+
+// ---------- modes
+function setMode(m) {
+  S.mode = m;
+  $('mode').textContent = m === 'overview' ? 'Back to walking' : 'Overview from above';
+  orbit.enabled = m === 'overview';
+  if (m === 'overview') {
+    cam.position.set(MID.x + NRM.x * 150 + NRM.z * 60, 110, MID.z + NRM.z * 150 - NRM.x * 60);
+    orbit.target.set(MID.x + NRM.x * 10, 6, MID.z + NRM.z * 10);
+    orbit.update();
+    hint('Drag to orbit · pinch to zoom · Go to a place to walk again');
+  } else {
+    cam.rotation.set(0, 0, 0);
+    hint(touchy ? 'Left thumb: walk · right thumb: look' : 'Drag to look · WASD or arrows to walk · Shift to run');
+  }
+}
+
+let hintT;
+function hint(t) {
+  const h = $('hint'); h.textContent = t; h.classList.remove('gone');
+  clearTimeout(hintT); hintT = setTimeout(() => h.classList.add('gone'), 5000);
+}
+
+// ---------- info sheet
+const info = $('info');
+const openInfo = () => { info.classList.add('open'); info.querySelector('.close').focus(); };
+const closeInfo = () => { info.classList.remove('open'); $('about').focus(); };
+$('about').addEventListener('click', openInfo);
+info.querySelector('.close').addEventListener('click', closeInfo);
+info.addEventListener('click', e => { if (e.target === info) closeInfo(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (info.classList.contains('open')) closeInfo(); else menu(false); });
+
+// ---------- input: left thumb = stick, right thumb or mouse = look
+const st = $('stick'), knob = st.firstElementChild, SR = 52;
+canvas.addEventListener('pointerdown', e => {
+  if (S.mode !== 'walk' || !ready) return;
+  canvas.setPointerCapture(e.pointerId);
+  if (e.pointerType !== 'mouse' && e.clientX < innerWidth * 0.45 && stick.id === null) {
+    Object.assign(stick, {id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0});
+    st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px'; st.style.display = 'block'; knob.style.transform = '';
+  } else look.set(e.pointerId, {x: e.clientX, y: e.clientY, k: e.pointerType === 'mouse' ? 0.0032 : 0.0055});
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerId === stick.id) {
+    let dx = e.clientX - stick.x0, dy = e.clientY - stick.y0; const d = Math.hypot(dx, dy);
+    if (d > SR) { dx *= SR / d; dy *= SR / d; }
+    stick.x = dx / SR; stick.y = dy / SR; knob.style.transform = `translate(${dx}px,${dy}px)`;
+  } else if (look.has(e.pointerId)) {
+    const p = look.get(e.pointerId);
+    S.yaw -= (e.clientX - p.x) * p.k; S.pitch = Math.max(-1.35, Math.min(1.35, S.pitch - (e.clientY - p.y) * p.k));
+    p.x = e.clientX; p.y = e.clientY;
+  }
+});
+const lift = e => {
+  if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; st.style.display = 'none'; }
+  look.delete(e.pointerId);
+};
+canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+addEventListener('keydown', e => { if (!e.target.closest('button,a')) keys[e.code] = true; });
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+function move(dt) {
+  let f = 0, s = 0, speed = WALK;
+  if (keys.KeyW || keys.ArrowUp) f += 1;
+  if (keys.KeyS || keys.ArrowDown) f -= 1;
+  if (keys.KeyD) s += 1;
+  if (keys.KeyA) s -= 1;
+  if (keys.ArrowLeft) S.yaw += 1.8 * dt;
+  if (keys.ArrowRight) S.yaw -= 1.8 * dt;
+  if (keys.ShiftLeft || keys.ShiftRight) speed = RUN;
+  if (stick.id !== null) {
+    f -= stick.y; s += stick.x;
+    const m = Math.hypot(stick.x, stick.y);
+    speed = WALK + (RUN - WALK) * Math.max(0, (m - 0.8) / 0.2);
+  }
+  const m = Math.hypot(f, s);
+  if (m < 0.05) return;
+  const k = speed * dt / Math.max(1, m), sy = Math.sin(S.yaw), cy = Math.cos(S.yaw);
+  const dx = (-sy * f + cy * s) * k, dz = (-cy * f - sy * s) * k;
+  const x0 = S.x, z0 = S.z, n = Math.ceil(Math.hypot(dx, dz) / 0.1), ux = dx / n, uz = dz / n;   // 10 cm steps: no tunnelling through thin walls
+  for (let i = 0; i < n; i++) {
+    if (free(S.x + ux, S.z + uz)) { S.x += ux; S.z += uz; }
+    else if (free(S.x + ux, S.z)) S.x += ux;
+    else if (free(S.x, S.z + uz)) S.z += uz;
+  }
+  if (((S.x - x0) * dx + (S.z - z0) * dz) / (dx * dx + dz * dz) < 0.35) bump();   // mostly stopped by a wall
+}
+// pushing against a hall: say plainly that the rooms are not there
+let bumped = 0;
+function bump() {
+  const now = performance.now();
+  if (now - bumped < 9000) return;
+  const near = ['City Hall', 'Town Hall'].find(k => Math.hypot(S.x - G.views[k][2], S.z + G.views[k][3]) < 60);
+  if (near) { bumped = now; hint(`${near}'s interior isn't modelled: no floor plans yet (see i)`); }
+}
+
+// ---------- mini-map: north up, you are the yellow arrow
+const mc = $('map'), mx = mc.getContext('2d'), mapBg = document.createElement('canvas');
+function drawMapBg() {
+  mapBg.width = G.w; mapBg.height = G.h;
+  const c = mapBg.getContext('2d'), img = c.createImageData(G.w, G.h);
+  for (let i = 0; i < G.a.length; i++) {
+    const v = G.a[i] ? [90, 96, 106] : [233, 228, 214];
+    img.data.set([...v, 255], i * 4);
+  }
+  c.putImageData(img, 0, 0);
+  mc.height = Math.round(mc.width * G.h / G.w);
+}
+function drawMap() {
+  const W = mc.width, H = mc.height, s = W / G.w;
+  mx.imageSmoothingEnabled = true;
+  mx.drawImage(mapBg, 0, 0, W, H);
+  const px = (S.x - G.x0) / G.cell * s, py = (G.y1 + S.z) / G.cell * s;
+  mx.save(); mx.translate(px, py); mx.rotate(-S.yaw);
+  mx.fillStyle = 'rgba(232,197,96,.35)';
+  mx.beginPath(); mx.moveTo(0, 0); mx.arc(0, 0, W * 0.16, -Math.PI / 2 - 0.6, -Math.PI / 2 + 0.6); mx.closePath(); mx.fill();
+  mx.fillStyle = '#e8c560'; mx.strokeStyle = '#231d10'; mx.lineWidth = 2;
+  mx.beginPath(); mx.moveTo(0, -9); mx.lineTo(6, 6); mx.lineTo(0, 3); mx.lineTo(-6, 6); mx.closePath(); mx.fill(); mx.stroke();
+  mx.restore();
+  mx.fillStyle = '#231d10'; mx.font = '600 18px "Source Sans 3",sans-serif'; mx.fillText('N ↑', 8, 22);
+}
+mc.addEventListener('click', () => mc.classList.toggle('big'));
+
+// ---------- loading
+const bar = $('bar').firstElementChild, status = $('status');
+const mb = n => (n / 1e6).toFixed(1);
+function progress(got, total) {
+  bar.style.width = Math.min(100, got / total * 100) + '%';
+  status.textContent = `Loading the model: ${mb(got)} of ${mb(total)} MB`;
+}
+async function loadMask() {
+  const meta = await (await fetch('collision.json')).json();
+  const blob = await (await fetch('collision.png')).blob();
+  const im = new Image(); im.src = URL.createObjectURL(blob); await im.decode();
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const cx = c.getContext('2d'); cx.drawImage(im, 0, 0);
+  const d = cx.getImageData(0, 0, c.width, c.height).data, a = new Uint8Array(c.width * c.height);
+  for (let i = 0; i < a.length; i++) a[i] = d[i * 4] > 127 ? 1 : 0;
+  return {...meta, w: c.width, h: c.height, a};
+}
+// the model: the hosted copy first, then the file beside this page (the repo copy)
+const MODELS = ['/_blob/5b519c507a4db29a7379f3951edbbc57', 'penang_halls.glb'];
+const model = new Promise((ok, no) => {
+  const next = i => new THREE.GLTFLoader().load(MODELS[i], ok, e => progress(e.loaded, e.total || 3.7e6),
+    err => i + 1 < MODELS.length ? next(i + 1) : no(err));
+  next(0);
+});
+
+Promise.all([model, loadMask()]).then(([gltf, mask]) => {
+  G = mask; setPlaces(G.views);
+  const tone = {Context: '#c8c1b3', ContextRoof: '#aaa396', Dark: '#4b3626'};   // Dark = doors and louvres: timber, not a black hole
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    if (tone[o.material.name]) o.material.color.set(tone[o.material.name]).convertSRGBToLinear();
+  });
+  scene.add(gltf.scene);
+  sun.target.position.set(MID.x, 0, MID.z);
+  sun.position.set(MID.x + 0.8 * 300, 0.75 * 300, MID.z + 0.45 * 300);
+  R.shadowMap.needsUpdate = true;
+  drawMapBg();
+  const p = saved && G ? saved : null;
+  if (p && free(p.x, p.z)) { Object.assign(S, p); setMode(p.mode); }
+  else {
+    const c = G.views['City Hall'], ch = {x: c[2], z: -c[3]}, al = {x: NRM.z, z: -NRM.x};   // al: along the front, to the right as you face it
+    const start = {label: '', x: ch.x + NRM.x * 27 + al.x * 16, z: ch.z + NRM.z * 27 + al.z * 16, tx: ch.x + NRM.x * 3, tz: ch.z + NRM.z * 3};
+    goTo(free(start.x, start.z) ? start : places[0]); S.pitch = 0.2;
+  }
+  ready = true;
+  $('load').classList.add('ready');
+  status.textContent = '';
+  if (p) $('load').remove(); else $('go').focus();
+}).catch(err => { status.textContent = 'The model could not load. Reload the page to try again.'; console.error(err); });
+$('go').addEventListener('click', () => { $('load').remove(); setMode(S.mode); });
+
+// cover picture, if the render is there
+fetch('cover.jpg').then(r => r.ok ? r.blob() : null).then(b => { if (b && $('load')) $('load').style.backgroundImage = `url(${URL.createObjectURL(b)})`; }).catch(() => {});
+
+// ---------- keep the spot across a page update
+window.claude?.hot?.snapshot?.(() => ready ? {x: S.x, z: S.z, yaw: S.yaw, pitch: S.pitch, mode: S.mode} : null);
+const boot = d => { if (d && typeof d.x === 'number') saved = d; };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+
+// ---------- frame loop
+function size() {
+  const w = innerWidth, h = innerHeight;
+  R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 78 : 66; cam.updateProjectionMatrix();
+}
+addEventListener('resize', size); size();
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.1, (t - last) / 1000); last = t;
+  if (ready) {
+    if (S.mode === 'walk') {
+      move(dt);
+      cam.position.set(S.x, EYE, S.z);
+      cam.rotation.set(S.pitch, S.yaw, 0);
+    } else orbit.update();
+    drawMap();
+  }
+  R.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// measured sizes for the info sheet (from the model build)
+$('dims').innerHTML = [['City Hall front', '61.3 m long'], ['Town Hall front', '44.9 m long'], ['Town Hall depth', '46.7 m'], ['Front centre to front centre', 'about 98 m']]
+  .map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('');
+}
+</script>
+</body>
+</html>

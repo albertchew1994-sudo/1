@@ -1,0 +1,30 @@
+{
+ "blender": "5.3.1",
+ "objects": 21,
+ "triangles": 122310,
+ "scale": {
+  "town_hall": 1.1236,
+  "city_hall": 1.1346
+ },
+ "measured": {
+  "city_hall_facade_m": 61.3,
+  "town_hall_facade_m": 44.9,
+  "town_hall_depth_m": 46.7
+ },
+ "town_hall": {
+  "along_facade_m": 46.1,
+  "front_to_back_m": 48.2,
+  "top_m": 26.5
+ },
+ "city_hall": {
+  "along_facade_m": 62.6,
+  "front_to_back_m": 43.7,
+  "top_m": 38.9
+ },
+ "collision": {
+  "w": 889,
+  "h": 1173,
+  "cell_m": 0.25
+ },
+ "glb_mb": 6.57
+}
