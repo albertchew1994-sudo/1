@@ -1,0 +1,507 @@
+{
+ "id": "zero_human_53",
+ "title": "53 AI agents running a zero human company",
+ "router": {
+  "id": "ceo",
+  "name": "The Brain (AI CEO)",
+  "job": "Reads every new task and sends it to the one agent best placed to do it."
+ },
+ "router_counts": true,
+ "expected_agents": 53,
+ "knowledge": [
+  "sops",
+  "brand-voice",
+  "price-book",
+  "contracts"
+ ],
+ "interrupts": [
+  "Hot lead replies",
+  "Angry customer",
+  "Invoice 30 days late",
+  "Weird payment",
+  "Refund over limit",
+  "Credits running low"
+ ],
+ "departments": [
+  {
+   "id": "cmo",
+   "name": "Marketing (CMO)",
+   "agents": [
+    {
+     "id": "cmo.cmo",
+     "name": "CMO",
+     "job": "Runs marketing: sets the content and ads plan, checks results, decides where effort goes.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": true
+    },
+    {
+     "id": "cmo.content-manager",
+     "name": "Content Manager",
+     "job": "Plans the weekly content calendar and assigns pieces to the writers and makers.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.trend-researcher",
+     "name": "Trend Researcher",
+     "job": "Finds topics and hooks that are working in the market right now.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.writer",
+     "name": "Writer",
+     "job": "Writes posts, articles and scripts in the brand voice.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.video-maker",
+     "name": "Video Maker",
+     "job": "Turns scripts into a shot list and editing brief for short videos.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.voiceover",
+     "name": "Voiceover",
+     "job": "Writes and times voiceover scripts for videos.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.publisher",
+     "name": "Publisher",
+     "job": "Schedules and publishes approved content to each channel.",
+     "actions": [
+      "post_content"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.growth-manager",
+     "name": "Growth Manager",
+     "job": "Owns paid growth: picks offers, audiences and tests.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.ad-writer",
+     "name": "Ad Writer",
+     "job": "Writes ad copy variations for testing.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.ad-creative",
+     "name": "Ad Creative",
+     "job": "Writes briefs for ad images and videos.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.media-buyer",
+     "name": "Media Buyer",
+     "job": "Proposes ad spend by channel and campaign.",
+     "actions": [
+      "spend_budget"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.budget-guard",
+     "name": "Budget Guard",
+     "job": "Checks ad spend against budget and flags waste.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cmo.lead-capture",
+     "name": "Lead Capture",
+     "job": "Turns new form fills and DMs into clean CRM leads.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "cro",
+   "name": "Revenue (CRO)",
+   "agents": [
+    {
+     "id": "cro.cro",
+     "name": "CRO",
+     "job": "Runs revenue: pipeline, sales and customer success.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": true
+    },
+    {
+     "id": "cro.sales-manager",
+     "name": "Sales Manager",
+     "job": "Watches the pipeline and decides which deals need what next.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.speed-responder",
+     "name": "Speed Responder",
+     "job": "Replies to new inbound leads within minutes.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.call-booker",
+     "name": "Call Booker",
+     "job": "Books sales calls with qualified leads.",
+     "actions": [
+      "book_call"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.voice-agent",
+     "name": "Voice Agent",
+     "job": "Writes call scripts and books follow-up calls.",
+     "actions": [
+      "book_call"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.follow-up",
+     "name": "Follow-Up",
+     "job": "Follows up with leads who went quiet.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.proposal-writer",
+     "name": "Proposal Writer",
+     "job": "Drafts proposals from call notes and the price book.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.success-manager",
+     "name": "Success Manager",
+     "job": "Owns customer health after the sale.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.onboarding",
+     "name": "Onboarding",
+     "job": "Sends new customers their welcome and first steps.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.check-ins",
+     "name": "Check-Ins",
+     "job": "Checks in with customers on a schedule.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.upsell-spotter",
+     "name": "Upsell Spotter",
+     "job": "Spots customers who are ready for more and tells the Sales Manager.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.review-requester",
+     "name": "Review Requester",
+     "job": "Asks happy customers for a review.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cro.win-back",
+     "name": "Win-Back",
+     "job": "Reaches out to customers who left.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "coo",
+   "name": "Operations (COO)",
+   "agents": [
+    {
+     "id": "coo.coo",
+     "name": "COO",
+     "job": "Runs delivery and support.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": true
+    },
+    {
+     "id": "coo.operations-manager",
+     "name": "Operations Manager",
+     "job": "Keeps projects on time and assigns delivery work.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.job-starter",
+     "name": "Job Starter",
+     "job": "Kicks off a new job: intake, access, first message.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.project-tracker",
+     "name": "Project Tracker",
+     "job": "Tracks project status and flags anything late.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.vendor-coordinator",
+     "name": "Vendor Coordinator",
+     "job": "Talks to suppliers and contractors.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.quality-check",
+     "name": "Quality Check",
+     "job": "Checks work against the SOP before it goes out.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.sop-writer",
+     "name": "SOP Writer",
+     "job": "Writes and updates standard operating procedures.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.support-manager",
+     "name": "Support Manager",
+     "job": "Owns the support queue and response times.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.chat-agent",
+     "name": "Chat Agent",
+     "job": "Answers customer questions by email or chat.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.phone-support",
+     "name": "Phone Support",
+     "job": "Books support calls when writing won't solve it.",
+     "actions": [
+      "book_call"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.ticket-router",
+     "name": "Ticket Router",
+     "job": "Sorts tickets and hands each to the right agent.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.help-center",
+     "name": "Help Center",
+     "job": "Writes help articles from solved tickets.",
+     "actions": [
+      "post_content"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "coo.escalation",
+     "name": "Escalation",
+     "job": "Spots angry or risky cases and writes the owner a short brief.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    }
+   ]
+  },
+  {
+   "id": "cfo",
+   "name": "Finance (CFO)",
+   "agents": [
+    {
+     "id": "cfo.cfo",
+     "name": "CFO",
+     "job": "Runs money in and money out.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": true
+    },
+    {
+     "id": "cfo.billing-manager",
+     "name": "Billing Manager",
+     "job": "Owns billing: who is billed, when and how much.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.invoicer",
+     "name": "Invoicer",
+     "job": "Drafts invoices from the price book and finished work.",
+     "actions": [
+      "send_invoice"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.reminder",
+     "name": "Reminder",
+     "job": "Sends payment reminders for late invoices.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.payment-matcher",
+     "name": "Payment Matcher",
+     "job": "Matches payments to invoices and flags odd ones.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.refund-desk",
+     "name": "Refund Desk",
+     "job": "Prepares refunds within policy.",
+     "actions": [
+      "issue_refund"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.subscriptions",
+     "name": "Subscriptions",
+     "job": "Handles plan changes, renewals and cancellations.",
+     "actions": [
+      "send_email"
+     ],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.finance-manager",
+     "name": "Finance Manager",
+     "job": "Watches margins and cash.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.bookkeeper",
+     "name": "Bookkeeper",
+     "job": "Categorises transactions and keeps the books tidy.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.expense-watcher",
+     "name": "Expense Watcher",
+     "job": "Flags unusual or duplicate spending.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.cash-forecaster",
+     "name": "Cash Forecaster",
+     "job": "Forecasts cash for the next 13 weeks.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.tax-prep",
+     "name": "Tax Prep",
+     "job": "Gathers what the accountant needs for tax.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    },
+    {
+     "id": "cfo.morning-reporter",
+     "name": "Morning Reporter",
+     "job": "Writes the one-page morning report.",
+     "actions": [],
+     "on_board": true,
+     "is_lead": false
+    }
+   ]
+  }
+ ]
+}
