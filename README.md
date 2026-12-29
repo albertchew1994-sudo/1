@@ -9,6 +9,7 @@ Custom skills and subagents for Claude Code. Open this folder in Claude Code (or
 | **agency-agents** | A virtual marketing agency: 8 specialist subagents plus an orchestration playbook | `.claude/skills/agency-agents`, `.claude/agents/agency-*.md` |
 | **social-media-suite** | LinkedIn, Instagram, Facebook and Xiaohongshu (XHS) posts, calendars and repurposing | `.claude/skills/social-media-suite` |
 | **open-seo** | Free SEO audits (script), keyword research, content briefs, schema, local SEO | `.claude/skills/open-seo` |
+| **agency** (multi-agent) | The agency as a real 4-agent team on Claude Managed Agents: lead + researcher + creative + analyst, rubric-graded deliverables | `agency/` (see its README) |
 
 ## Setup
 

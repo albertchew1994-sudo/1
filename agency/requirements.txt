@@ -1,0 +1,3 @@
+anthropic>=2.25,<3   # tested against 2.25.0; needs the multiagent_20261001 and async_tools fields
+pyyaml>=6
+pytest>=8
