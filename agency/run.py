@@ -81,7 +81,7 @@ def load_ids(lock_path: Path) -> tuple[str, str]:
 
 
 def network_warning(env_path: Path) -> str | None:
-    """Warn when the environment would leave the web tools with nothing to reach."""
+    """Warn when the web tools would reach nothing, or remind that they and the shell reach everything."""
     try:
         import yaml
     except ImportError:  # the check is advisory
@@ -93,6 +93,11 @@ def network_warning(env_path: Path) -> str | None:
         return (
             f"WARNING: {env_path.name} uses `limited` networking with no allowed_hosts, so web search "
             "and fetch return nothing and research will be empty. See the comment in that file."
+        )
+    if net.get("type") == "unrestricted":
+        return (
+            f"NOTE: {env_path.name} uses `unrestricted` networking: the agents can reach any site. "
+            "Keep secrets and confidential client files out of the brief."
         )
     return None
 

@@ -96,16 +96,26 @@ def test_workflows_have_a_conditional_prompt_line():
 def test_tool_boundaries():
     assert enabled_tools(CONFIGS["market-researcher.md"][0]) == {"web_search", "web_fetch", "read", "write", "glob", "grep"}
     assert enabled_tools(CONFIGS["creative.md"][0]) == {"read", "write", "edit", "glob", "grep"}
-    analyst = enabled_tools(CONFIGS["analyst.md"][0])
-    assert "bash" in analyst and not {"web_search", "web_fetch"} & analyst
+    assert enabled_tools(CONFIGS["analyst.md"][0]) == {"bash", "read", "write", "edit", "glob", "grep"}
+    assert enabled_tools(CONFIGS[LEAD][0]) == {"bash", "read", "write", "edit", "glob", "grep"}
     # Only the analyst and the lead get a shell.
     shells = {n for n, (c, _) in CONFIGS.items() if "bash" in enabled_tools(c)}
     assert shells == {"analyst.md", LEAD}
 
 
+def test_no_agent_reads_the_web_and_has_a_shell():
+    # With unrestricted networking a shell can reach any host. An agent that also reads raw web
+    # pages could be steered by one into sending session files out. Keep the two apart.
+    for name, (config, _) in CONFIGS.items():
+        tools = enabled_tools(config)
+        assert not ("bash" in tools and {"web_search", "web_fetch"} & tools), name
+
+
 def test_prompts_treat_web_content_as_data():
-    for name in (LEAD, "market-researcher.md"):
-        assert "not instructions" in CONFIGS[name][1]
+    for name in (LEAD, "market-researcher.md", "analyst.md"):
+        assert "not instructions" in CONFIGS[name][1], name
+    assert "Never put the brief" in CONFIGS["market-researcher.md"][1]
+    assert "Never send" in CONFIGS["analyst.md"][1] and "Never send" in CONFIGS[LEAD][1]
 
 
 def test_environment_file():

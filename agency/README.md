@@ -18,8 +18,8 @@ grader scores them against a rubric and sends them back for revision until they 
  |    Market    | |  Creative  | |  Analyst   |
  |  researcher  | | Sonnet 5.6 | | Sonnet 5.6 |
  |  Haiku 5.5   | | copy,      | | every      |
- |  web only    | | social,    | | number,    |
- |  read-only   | | concepts   | | via code   |
+ |  web, no     | | social,    | | number,    |
+ |  shell       | | concepts   | | via code   |
  +--------------+ +------------+ +------------+
 ```
 
@@ -34,10 +34,10 @@ A split earns its place only when it buys something:
 
 | Split | What it buys |
 |---|---|
-| Market researcher | Reading the web is most of the tokens; Haiku 5.5 does it at a fraction of Opus's price, and its pages never fill the lead's context. |
+| Market researcher | Reading the web is most of the tokens; Haiku 5.5 does it at a fraction of Opus's price, and its pages never fill the lead's context. It is the only agent that reads the web, and it has no shell. |
 | Analyst | The only worker with a shell, so every number is computed, not written from memory. |
 | Creative | No web and no shell: it works only from sources the lead has checked. |
-| Lead | Strategy, project management and QA stay in one head, the one that sees the whole brief. |
+| Lead | Strategy, project management and QA stay in one head, the one that sees the whole brief. It has a shell but no web tools, and asks the researcher to spot-check a source. |
 
 The strategist and project manager live inside the lead; SEO research goes to the researcher and
 content briefs to the creative; performance and data go to the analyst; design becomes design
@@ -50,9 +50,10 @@ make install                      # anthropic SDK, pyyaml, pytest
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
-1. **Decide the network.** Read the comment in `environments/agency-cloud.yaml`. As shipped, web
-   research returns nothing until you list the hosts it may read, or switch to `unrestricted`.
-   `run.py` warns you on every run until you choose.
+1. **Know the network.** `environments/agency-cloud.yaml` uses `unrestricted` networking: research
+   reaches any site, and so does the sandbox's shell. Keep secrets and confidential client files out
+   of briefs. `run.py` reminds you on every run. The file's comment shows how to lock it to a list
+   of sites instead.
 2. **Check, then create the agents:** `make plan` (dry run), then `make apply`. This writes
    `claude-lock.json`; commit it so the next apply updates the same agents instead of making new ones.
 3. **Run a brief:** `make run` (uses `briefs/example-launch.md`) or `python3 run.py path/to/brief.md`.
@@ -72,9 +73,13 @@ To change an agent, edit its file and run `make apply` again. Never create agent
   Turn them off by setting `workflows: {type: disabled}` in `agents/agency-lead.md` and re-applying.
 - **Approvals:** every tool runs under the `auto` policy, where the server allows, denies or asks.
   On a terminal you are asked; with no terminal (`--approve deny`, or CI) every question is denied.
-- **Prompt injection:** web pages are treated as data in the prompts, the researcher cannot run
-  code, and only the analyst and lead have a shell. With `unrestricted` networking, a hostile page
-  could still steer the shell into sending data out, so keep secrets and confidential files out.
+- **Prompt injection:** networking is `unrestricted`, so a hostile page could try to get an agent
+  to send session files out. No agent both reads raw web pages and has a shell: the researcher
+  reads the web with no shell, and the lead and analyst have a shell with no web tools. A test fails
+  if that ever changes. Every prompt treats pages and reports as material, not instructions. That
+  narrows the risk without closing it: the researcher's `web_fetch` can still reach any URL, and
+  a page quoted in a report still reaches the shells. Keep secrets, credentials and confidential
+  client files out of sessions.
 - **Data retention:** Claude Opus 5.6 needs 30-day data retention. Under zero data retention,
   change the lead to `claude-opus-5-5`.
 
@@ -84,7 +89,7 @@ pass the rubric, `3` paused at the budget, `4` this script's time limit (the ses
 
 ## Tests
 
-`make test` runs 53 offline tests, no API key needed: the agent files are linted (roster paths, one
+`make test` runs 54 offline tests, no API key needed: the agent files are linted (roster paths, one
 level of delegation, tool boundaries, the workflow prompt line), and the client logic is run against
 a fake API (stop rules, approvals, reconnect without double-handling, budgets, safe file names).
 

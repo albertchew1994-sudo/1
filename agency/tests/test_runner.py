@@ -270,7 +270,7 @@ def test_network_warning(tmp_path):
     env.write_text("config: {type: cloud, networking: {type: limited, allowed_hosts: [example.com]}}")
     assert run.network_warning(env) is None
     env.write_text("config: {type: cloud, networking: {type: unrestricted}}")
-    assert run.network_warning(env) is None
+    assert "confidential" in run.network_warning(env)
 
 
 # --------------------------------------------------------------------------- the CLI end to end
