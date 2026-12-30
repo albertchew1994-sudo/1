@@ -1,0 +1,27 @@
+# The container the agents' tools run in (Anthropic-hosted).
+#
+# Networking is `unrestricted`: web search and fetch reach any site, and so does the sandbox's
+# shell (everything except Anthropic's general safety blocklist). Research works with no host list.
+#
+# The cost of that choice: a hostile page could try to get an agent to send session files out.
+# What limits it:
+#   - No agent both reads raw web pages and has a shell. The Market researcher reads the web but
+#     has no shell; the lead and the Analyst have a shell but no web tools
+#     (tests/test_config.py fails if that ever changes).
+#   - Every prompt treats pages, reports and data files as material, not instructions.
+# What does NOT limit it: nothing stops the researcher's web_fetch, or a shell, from reaching any
+# host. So keep secrets, credentials and confidential client files out of sessions.
+#
+# To lock it down instead, replace `networking` with:
+#   networking:
+#     type: limited
+#     allow_package_managers: true      # the Analyst installs pandas and friends with pip
+#     allowed_hosts: [client.example, competitor.example]   # a bare host matches only itself
+# With `limited` and no hosts, web search and fetch return nothing.
+#
+# Changes reach only new sessions; running ones keep the network they started with.
+name: agency-cloud
+config:
+  type: cloud
+  networking:
+    type: unrestricted
